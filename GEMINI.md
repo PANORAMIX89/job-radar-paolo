@@ -36,9 +36,14 @@ Quando Paolo ti scrive o ti parla dal telefono in questo progetto, puoi sia **ge
 - **Area:** entro **35 km da Magreta (MO)** (Modena, Formigine, Sassuolo, Fiorano, Maranello, Soliera, Carpi, Campogalliano, Rubiera, Scandiano, Casalgrande, Castellarano, Reggio Emilia, Castelfranco Emilia, Vignola, Spilamberto, Castelnuovo Rangone, Nonantola, Correggio, Bastiglia) **+ 100% Full-Remote**.
 - **RAL (fascia Middle/High):** target **35.000 € – 40.000 € a salire** (accetta RAL dichiarata ≥ 35.000 € oppure `"RAL non indicata"` SOLO se il ruolo è chiaramente Middle/Senior Management; scarta subito posizioni junior, stage o RAL < 35.000 €).
 - **Piattaforme da monitorare obbligatoriamente ogni giorno:**
-  1. **Principali:** LinkedIn Jobs (`it.linkedin.com/jobs`), Indeed Italia (`it.indeed.com`).
-  2. **Headhunting & Middle/Senior Management (35k–70k+):** Michael Page (`michaelpage.it`), Page Personnel (`pagepersonnel.it`), Wyser (`it.wyser-search.com`), Hays (`hays.it`), LHH / Spring Professional (`lhh.com/it`), Randstad Professionals (`randstad.it`), Experis / Manpower (`experis.it`), Robert Walters (`robertwalters.it`), Lavoropiù / TorExecutive (`lavoropiu.it`), Hunters Group (`huntersgroup.com`), S&You / Synergie (`synergie-italia.it`), Relizont, Gi Group, Adecco Professional.
-  3. **Portali verticali & Remote:** Trovolavoro (`trovolavoro.corriere.it`), InfoJobs (`infojobs.it`), Glassdoor (`glassdoor.it`), Monster, Jobgether (`jobgether.com`, per Full-Remote), Welcome to the Jungle.
+  1. **LinkedIn Jobs (accesso pubblico SENZA login — NON usare solo `site:linkedin.com` su Google!):** apri/leggi direttamente le pagine pubbliche di ricerca LinkedIn Jobs (con `read_url` / browser):
+     - `https://www.linkedin.com/jobs/search?keywords=Operations+Manager+OR+Production+Manager+OR+Plant+Manager+OR+%22Responsabile+di+Produzione%22&location=Modena%2C+Emilia-Romagna%2C+Italy&distance=25&f_TPR=r86400`
+     - `https://www.linkedin.com/jobs/search?keywords=%22Responsabile+Ufficio+Tecnico%22+OR+%22Production+Planner%22+OR+%22Supply+Chain+Manager%22+OR+%22Project+Manager%22&location=Modena%2C+Emilia-Romagna%2C+Italy&distance=25&f_TPR=r86400`
+     - `https://www.linkedin.com/jobs/search?keywords=Operations+Manager+OR+Production+Manager+OR+Supply+Chain+Manager&location=Italy&f_WT=2&f_TPR=r86400`
+     Estrai i link diretti `https://it.linkedin.com/jobs/view/...` e scarta ruoli non in target (retail, pulizie, junior, concorsi, fuori raggio >35 km da Magreta come Bologna/Parma).
+  2. **Indeed Italia:** `it.indeed.com` (ricerche dirette e annunci `it.indeed.com/viewjob`).
+  3. **Headhunting & Middle/Senior Management (35k–70k+):** Michael Page (`michaelpage.it`), Page Personnel (`pagepersonnel.it`), Wyser (`it.wyser-search.com`), Hays (`hays.it`), LHH / Spring Professional (`lhh.com/it`), Randstad Professionals (`randstad.it`), Experis / Manpower (`experis.it`), Robert Walters (`robertwalters.it`), Lavoropiù / TorExecutive (`lavoropiu.it`), Unimpiego Confindustria (`unimpiego.it`), La Risorsa Umana (`larisorsaumana.it`), Hunters Group (`huntersgroup.com`), S&You / Synergie (`synergie-italia.it`), Relizont, Gi Group, Adecco Professional.
+  4. **Portali verticali & Remote:** Trovolavoro (`trovolavoro.corriere.it`), InfoJobs (`infojobs.it`), Glassdoor (`glassdoor.it`), Monster, Jobgether (`jobgether.com`, per Full-Remote), Welcome to the Jungle.
 - **Qualità dei link:** salva preferibilmente il **link diretto al singolo annuncio** (non pagine generiche), evitando annunci scaduti o duplicati.
 
 ---
