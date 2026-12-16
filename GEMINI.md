@@ -44,7 +44,9 @@ Quando Paolo ti scrive o ti parla dal telefono in questo progetto, puoi sia **ge
   2. **Indeed Italia:** `it.indeed.com` (ricerche dirette e annunci `it.indeed.com/viewjob`).
   3. **Headhunting & Middle/Senior Management (35k–70k+):** Michael Page (`michaelpage.it`), Page Personnel (`pagepersonnel.it`), Wyser (`it.wyser-search.com`), Hays (`hays.it`), LHH / Spring Professional (`lhh.com/it`), Randstad Professionals (`randstad.it`), Experis / Manpower (`experis.it`), Robert Walters (`robertwalters.it`), Lavoropiù / TorExecutive (`lavoropiu.it`), Unimpiego Confindustria (`unimpiego.it`), La Risorsa Umana (`larisorsaumana.it`), Hunters Group (`huntersgroup.com`), S&You / Synergie (`synergie-italia.it`), Relizont, Gi Group, Adecco Professional.
   4. **Portali verticali & Remote:** Trovolavoro (`trovolavoro.corriere.it`), InfoJobs (`infojobs.it`), Glassdoor (`glassdoor.it`), Monster, Jobgether (`jobgether.com`, per Full-Remote), Welcome to the Jungle.
-- **Qualità dei link:** salva preferibilmente il **link diretto al singolo annuncio** (non pagine generiche), evitando annunci scaduti o duplicati.
+- **Qualità dei link & Regola anti-doppioni multi-piattaforma:**
+  - Salva solo il **link diretto al singolo annuncio** attivo (non pagine di ricerca generiche o annunci scaduti).
+  - **Riga unica multi-piattaforma:** se lo stesso annuncio (stessa azienda/agenzia + stessa località + stesso ruolo o stesso codice riferimento) compare su 2 o più piattaforme (es. LinkedIn + Indeed o LinkedIn + sito agenzia), **NON creare 2 righe**: crea **UNA SOLA RIGA**, scrivi nella colonna `Fonte` tutte le piattaforme (es. `LinkedIn + Indeed` o `LinkedIn + La Risorsa Umana`), metti il link più diretto in `Link` e il secondo link nelle `Note`!
 
 ---
 
