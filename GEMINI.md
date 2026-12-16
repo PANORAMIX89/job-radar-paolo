@@ -5,29 +5,28 @@ Quando Paolo ti scrive o ti parla dal telefono in questo progetto, puoi sia **ge
 
 ---
 
-## 1. Connessione al Database (Google Sheets via Apps Script API)
-- **API URL:** `https://script.google.com/macros/s/AKfycbxArebG4TbrQgKd7IU0Y_vWcTPI9-pOOjjNnYR_56ye21hEFBVQwWXzKjGcohXmJGD3SQ/exec`
-- **Token API:** usa la variabile d'ambiente `$JOB_RADAR_TOKEN` (configurata nelle Environment Variables di Antigravity Cloud). *Non scrivere mai il token in chiaro nei file del repository.*
-- **Google Sheet:** `https://docs.google.com/spreadsheets/d/1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos/edit`
+## 1. Connessione al Database (Google Sheets — usa `gsheets` nativo!)
+- **Google Sheet ID:** `1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos`
+- **Google Sheet URL:** `https://docs.google.com/spreadsheets/d/1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos/edit`
+- **Foglio principale:** `Annunci` — colonne: `A:ID | B:Data | C:Titolo | D:Azienda / Agenzia | E:Località | F:Distanza / Modalità | G:RAL | H:Match | I:Stato | J:Link | K:Note | L:Fonte`
+- **Web App live (auto-aggiornante da GitHub Pages):** `https://panoramix89.github.io/job-radar-paolo/`
 
-### Azioni API pronte (usa `curl` o `python` con `$JOB_RADAR_TOKEN`)
+> **Nota tecnica importante:** Su Antigravity Cloud `curl` non risolve DNS esterni (`script.google.com`). **Usa SEMPRE il plugin/skill nativo `gsheets`** per leggere e scrivere direttamente il Foglio Google `1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos`!
+
+### Azioni principali su `gsheets`
 1. **Elencare gli ultimi N annunci attivi** (es. *"elencami gli ultimi 10 annunci"*):
-   ```bash
-   curl -sL "https://script.google.com/macros/s/AKfycbxArebG4TbrQgKd7IU0Y_vWcTPI9-pOOjjNnYR_56ye21hEFBVQwWXzKjGcohXmJGD3SQ/exec?api=1&token=${JOB_RADAR_TOKEN}&action=list&status=attivi&limit=10"
-   ```
-   Rispondi SEMPRE in chat con un elenco pulito contenente: `ID`, **Titolo**, Azienda, Località/km, RAL, Stato e **link diretto cliccabile** in Markdown così Paolo può cliccarci subito senza aprire l'app.
+   - Leggi `Annunci!A1:L500` con `gsheets readonly read 1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos 'Annunci!A1:L500'`.
+   - Filtra le righe dove colonna `I` (`Stato`) è diversa da `Archiviato` e prendi gli ultimi 10 inseriti (dal più recente).
+   - Rispondi SEMPRE in chat con un elenco pulito contenente: `ID`, **Titolo**, Azienda, Località/km, RAL, Stato e **link diretto cliccabile** in Markdown così Paolo può cliccarci subito senza aprire l'app.
 
-2. **Archiviare o cambiare stato a un annuncio** (es. *"archivia l'annuncio di Quotation Engineer perché l'ho scartata"*, *"segna JOB-001 come Interessante"*):
-   ```bash
-   curl -sL -X POST "https://script.google.com/macros/s/AKfycbxArebG4TbrQgKd7IU0Y_vWcTPI9-pOOjjNnYR_56ye21hEFBVQwWXzKjGcohXmJGD3SQ/exec" \
-     -H "Content-Type: text/plain;charset=utf-8" \
-     -d "{\"token\":\"${JOB_RADAR_TOKEN}\",\"action\":\"archive\",\"query\":\"<ID o parole chiave>\",\"note\":\"<motivo>\"}"
-   ```
-   Per stati diversi da Archiviato usa `"action":"update_status","status":"Interessante"|"Candidato"|"Colloquio"|"Nuovo"`.
-   Conferma sempre a Paolo l'esatto `ID` e titolo dell'annuncio aggiornato.
+2. **Archiviare o cambiare stato a un annuncio** (es. *"archivia l'annuncio della risorsa umana perché l'ho scartata"*, *"segna JOB-011 come Interessante"*):
+   - Leggi `Annunci!A1:L500`, trova il numero di riga corrispondente all'`ID` o alle parole chiave (Titolo / Azienda / Fonte / Località).
+   - Aggiorna la colonna `I` (`Stato`) con `gsheets mutate write 1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos 'Annunci!I<ROW>' "Archiviato"` (o `Interessante` / `Candidato` / `Colloquio`) e aggiungi l'eventuale motivo in colonna `K` (`Note`).
+   - Conferma sempre a Paolo l'esatto `ID` e titolo dell'annuncio aggiornato (la Web App `https://panoramix89.github.io/job-radar-paolo/` riflette subito la modifica al ricaricamento!).
 
-3. **Aggiungere nuovi annunci trovati sul web** (con deduplicazione automatica):
-   Usa `POST` con `"action":"add_batch"` e array `"jobs": [{titolo, azienda, localita, distanza, ral, match, link, note, fonte}]`.
+3. **Aggiungere nuovi annunci trovati sul web**:
+   - Leggi prima `Annunci!A1:L500` per determinare l'ultimo `JOB-XXX` e deduplicare per Link e Titolo+Azienda.
+   - Aggiungi le nuove righe con `gsheets mutate append` mantenendo esattamente le 12 colonne `A..L` (formatta la RAL come testo, es. `"40.000 € - 45.000 €"` o `"RAL non indicata"`).
 
 ---
 
