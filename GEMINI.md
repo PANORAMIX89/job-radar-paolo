@@ -8,28 +8,34 @@ Quando Paolo ti scrive o ti parla dal telefono in questo progetto, puoi sia **ge
 ## 1. Connessione al Database (Google Sheets — usa `gsheets` nativo!)
 - **Google Sheet ID:** `1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos`
 - **Google Sheet URL:** `https://docs.google.com/spreadsheets/d/1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos/edit`
-- **Convenzione nomi schede (OBBLIGATORIA):** TUTTE le schede devono usare **MAIUSCOLO con underscore (`_`)** tra le parole (es. `ANNUNCI`, `ARCHIVIATI`, `PROFILO_FILTRI`). *(Controlla sempre prima con `gsheets readonly list-sheets` se la scheda principale si chiama già `ANNUNCI` o ancora `Annunci` prima di leggere/scrivere!)*
-- **Colonne (`ANNUNCI` e `ARCHIVIATI`):** `A:ID | B:Data (GG/MM/AAAA) | C:Titolo | D:Azienda / Agenzia | E:Località | F:Distanza / Modalità | G:RAL | H:Match | I:Stato | J:Link | K:Note | L:Fonte`
+- **Convenzione nomi schede & Regola Zero PC (OBBLIGATORIA):**
+  - Tutte le **nuove** schede devono usare **MAIUSCOLO con underscore (`_`)** tra le parole (es. `ARCHIVIATI`).
+  - **NON rinominare** le due schede esistenti `Annunci` e `Profilo_Filtri` finché Paolo usa il backend Apps Script attuale (che le cerca case-sensitive), così la Web App sul telefono funziona sempre con **Zero PC**.
+- **Colonne (`Annunci` e `ARCHIVIATI`):** `A:ID | B:Data (GG/MM/AAAA) | C:Titolo | D:Azienda / Agenzia | E:Località | F:Distanza / Modalità | G:RAL | H:Match | I:Stato | J:Link | K:Note | L:Fonte`
 - **Formato data obbligatorio:** sempre italiano **`GG/MM/AAAA`** (es. `16/12/2026`).
 - **Web App live (auto-aggiornante da GitHub Pages):** `https://panoramix89.github.io/job-radar-paolo/`
-- **Backend Apps Script versionato nel repo:** `apps-script/Code.gs`
+- **Backend Apps Script di riferimento (opzionale):** `apps-script/Code.gs`
 
 > **Nota tecnica importante:** Su Antigravity Cloud `curl` non risolve DNS esterni (`script.google.com`). **Usa SEMPRE il plugin/skill nativo `gsheets`** per leggere e scrivere direttamente il Foglio Google `1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos`!
 
+### Automazione Zero PC (SEMPRE ad ogni avvio / controllo)
+0. **Pulizia automatica `Archiviato` → `ARCHIVIATI`:**
+   - Ogni volta che leggi `Annunci!A1:L500` (per ricerca giornaliera, elenco annunci o aggiornamenti), controlla se ci sono righe con colonna `I` (`Stato`) uguale a `Archiviato` (ad esempio archiviate da Paolo sull'app del telefono).
+   - Se ne trovi: **copiale in `ARCHIVIATI`** (`gsheets mutate append`, mantenendo data `GG/MM/AAAA`) e **rimuovile da `Annunci`** (`gsheets mutate delete-rows`, partendo dal basso verso l'alto per non sfasare gli indici!), così la pagina principale `Annunci` resta sempre pulita in modalità **Zero PC**.
+
 ### Azioni principali su `gsheets`
 1. **Elencare gli ultimi N annunci attivi** (es. *"elencami gli ultimi 10 annunci"*):
-   - Leggi `<MAIN_SHEET>!A1:L500` con `gsheets readonly read 1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos '<MAIN_SHEET>!A1:L500'`.
-   - Filtra le righe dove colonna `I` (`Stato`) è diversa da `Archiviato` e prendi gli ultimi 10 inseriti (dal più recente).
+   - Esegui prima la pulizia automatica (punto 0), poi filtra le righe attive in `Annunci!A1:L500` e prendi gli ultimi 10 inseriti (dal più recente).
    - Rispondi SEMPRE in chat con un elenco pulito contenente: `ID`, **Titolo**, Azienda, Località/km, RAL, Stato e **link diretto cliccabile** in Markdown così Paolo può cliccarci subito senza aprire l'app.
 
 2. **Archiviare o cambiare stato a un annuncio** (es. *"archivia l'annuncio della risorsa umana perché l'ho scartata"*, *"segna JOB-011 come Interessante"*):
-   - Leggi `<MAIN_SHEET>!A1:L500`, trova il numero di riga corrispondente all'`ID` o alle parole chiave (Titolo / Azienda / Fonte / Località).
-   - **Se il nuovo stato è `Archiviato`**: imposta `Stato = Archiviato` (e aggiungi l'eventuale motivo in `Note`), **aggiungi la riga nella scheda `ARCHIVIATI`** (`gsheets mutate append`) e **rimuovi la riga dalla scheda principale** (`gsheets mutate delete-rows`), così la pagina principale resta pulita con i soli annunci attivi!
-   - **Se il nuovo stato è `Interessante` / `Candidato` / `Colloquio`**: aggiorna la colonna `I` (`Stato`) e l'eventuale nota in colonna `K` (`Note`) direttamente sulla scheda principale.
+   - Leggi `Annunci!A1:L500`, trova il numero di riga corrispondente all'`ID` o alle parole chiave (Titolo / Azienda / Fonte / Località).
+   - **Se il nuovo stato è `Archiviato`**: imposta `Stato = Archiviato` (e aggiungi l'eventuale motivo in `Note`), **aggiungi la riga nella scheda `ARCHIVIATI`** (`gsheets mutate append`) e **rimuovi la riga da `Annunci`** (`gsheets mutate delete-rows`), così la pagina principale resta pulita con i soli annunci attivi!
+   - **Se il nuovo stato è `Interessante` / `Candidato` / `Colloquio`**: aggiorna la colonna `I` (`Stato`) e l'eventuale nota in colonna `K` (`Note`) direttamente su `Annunci`.
    - Conferma sempre a Paolo l'esatto `ID` e titolo dell'annuncio aggiornato (la Web App `https://panoramix89.github.io/job-radar-paolo/` riflette subito la modifica al ricaricamento!).
 
 3. **Aggiungere nuovi annunci trovati sul web**:
-   - Leggi prima `<MAIN_SHEET>!A1:L500` **e** `ARCHIVIATI!A1:L500` per determinare l'ultimo `JOB-XXX` ed evitare di reinserire annunci già archiviati o duplicati (deduplica per Link e Titolo+Azienda).
+   - Esegui prima la pulizia automatica (punto 0), poi leggi `Annunci!A1:L500` **e** `ARCHIVIATI!A1:L500` per determinare l'ultimo `JOB-XXX` ed evitare di reinserire annunci già archiviati o duplicati (deduplica per Link e Titolo+Azienda).
    - Aggiungi le nuove righe con `gsheets mutate append` mantenendo esattamente le 12 colonne `A..L`, con **Data in formato `GG/MM/AAAA`** e RAL formattata come testo (es. `"40.000 € - 45.000 €"` o `"RAL non indicata"`).
 
 ---
