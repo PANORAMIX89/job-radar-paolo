@@ -31,11 +31,16 @@ Quando Paolo ti scrive o ti parla dal telefono in questo progetto, puoi sia **ge
 
 ---
 
-## 2. Profilo e Filtri di Paolo Boroni
-- **Ruoli target:** Operations Manager, Production Manager, Responsabile di Produzione, Plant Manager, Caporeparto Senior, Responsabile Ufficio Tecnico, Preventivazione/Quotation, Industrializzazione, Tempi e Metodi, Pianificazione Produzione, Supply Chain Manager, Project Manager Industriale, Lean / Industria 4.0.
+## 2. Profilo, Piattaforme e Filtri di Paolo Boroni
+- **Ruoli target (fascia Middle / Senior Management):** Operations Manager, Production Manager, Responsabile di Produzione, Plant Manager, Responsabile Stabilimento, Caporeparto Senior, Responsabile Ufficio Tecnico, Technical Manager, Preventivazione/Quotation Senior, Industrializzazione, Tempi e Metodi, Pianificazione Produzione Senior, Supply Chain & Logistics Manager, Project Manager Industriale, Lean / Industria 4.0.
 - **Competenze:** 9 anni Co-Founder Operations & Resp. Tecnico (Eurolamiere S.r.l., ~4.5M€, 18 risorse), lamiera/carpenteria (Laser Trumpf, Piegatrici LVD, Calandra Famar), Lean (5S, SOP, Kaizen, SMED, OEE, OTD >95%), DFM, BOM, Inventor 3D, Lantek, Cadman-B, ERP/MES (Azerouno, Gescom, AS400), Excel avanzato, Logistica/Technical Buyer. Diploma Istituto Tecnico (segnala in Note se è richiesta laurea obbligatoria).
-- **Area:** entro **35 km da Magreta (MO)** (Modena, Formigine, Sassuolo, Fiorano, Maranello, Soliera, Carpi, Campogalliano, Rubiera, Scandiano, Casalgrande, Reggio Emilia, Castelfranco Emilia, Vignola, Correggio) **+ 100% Full-Remote**.
-- **RAL:** ≥ 35.000 € oppure non dichiarata (`"RAL non indicata"`). Scarta subito RAL < 35.000 €.
+- **Area:** entro **35 km da Magreta (MO)** (Modena, Formigine, Sassuolo, Fiorano, Maranello, Soliera, Carpi, Campogalliano, Rubiera, Scandiano, Casalgrande, Castellarano, Reggio Emilia, Castelfranco Emilia, Vignola, Spilamberto, Castelnuovo Rangone, Nonantola, Correggio, Bastiglia) **+ 100% Full-Remote**.
+- **RAL (fascia Middle/High):** target **35.000 € – 40.000 € a salire** (accetta RAL dichiarata ≥ 35.000 € oppure `"RAL non indicata"` SOLO se il ruolo è chiaramente Middle/Senior Management; scarta subito posizioni junior, stage o RAL < 35.000 €).
+- **Piattaforme da monitorare obbligatoriamente ogni giorno:**
+  1. **Principali:** LinkedIn Jobs (`it.linkedin.com/jobs`), Indeed Italia (`it.indeed.com`).
+  2. **Headhunting & Middle/Senior Management (35k–70k+):** Michael Page (`michaelpage.it`), Page Personnel (`pagepersonnel.it`), Wyser (`it.wyser-search.com`), Hays (`hays.it`), LHH / Spring Professional (`lhh.com/it`), Randstad Professionals (`randstad.it`), Experis / Manpower (`experis.it`), Robert Walters (`robertwalters.it`), Lavoropiù / TorExecutive (`lavoropiu.it`), Hunters Group (`huntersgroup.com`), S&You / Synergie (`synergie-italia.it`), Relizont, Gi Group, Adecco Professional.
+  3. **Portali verticali & Remote:** Trovolavoro (`trovolavoro.corriere.it`), InfoJobs (`infojobs.it`), Glassdoor (`glassdoor.it`), Monster, Jobgether (`jobgether.com`, per Full-Remote), Welcome to the Jungle.
+- **Qualità dei link:** salva preferibilmente il **link diretto al singolo annuncio** (non pagine generiche), evitando annunci scaduti o duplicati.
 
 ---
 
