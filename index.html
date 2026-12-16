@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Job Radar">
+  <link rel="manifest" href="manifest.json">
+  <title>Job Radar — Paolo Boroni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263244;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
+
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 18px 20px;
+      background: linear-gradient(135deg, #111827 0%, #172554 100%);
+      border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 18px;
+    }
+
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand .subtitle { color: #cbd5e1; font-size: 0.85rem; margin-top: 3px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; text-decoration: none; transition: all 0.15s ease;
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-danger { color: #fda4af; border-color: rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.08); }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.2); }
+    .btn-star { color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
+    .btn-star:hover { background: rgba(245, 158, 11, 0.2); }
+    .btn-ok { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
+    .btn-ok:hover { background: rgba(16, 185, 129, 0.2); }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .kpi:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .kpi.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.12); }
+    .kpi .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 2px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .toolbar input, .toolbar select {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; outline: none;
+    }
+    .toolbar input { flex: 1 1 240px; }
+    .toolbar input:focus, .toolbar select:focus { border-color: var(--primary); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card:hover { border-color: #3b4d68; }
+    .card.archived { opacity: 0.68; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge { font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; border: 1px solid transparent; }
+    .badge-id { background: var(--surface-2); color: var(--muted); }
+    .badge-match-altissimo { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .badge-match-alto { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
+    .badge-match-medio { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
+    .badge-stato-nuovo { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+    .badge-stato-interessante { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .badge-stato-candidato, .badge-stato-colloquio { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .badge-stato-archiviato { background: rgba(244, 63, 94, 0.15); color: #fda4af; }
+
+    .card-title { font-size: 1.04rem; font-weight: 700; color: #fff; }
+    .card-company { font-size: 0.88rem; color: #cbd5e1; font-weight: 500; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+    .pill { background: var(--surface-2); padding: 4px 9px; border-radius: 8px; color: #e2e8f0; font-size: 0.78rem; }
+    .pill-ral { color: #86efac; font-weight: 600; }
+    .pill-ral-nd { color: #cbd5e1; }
+
+    .notes {
+      font-size: 0.82rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.65);
+      border: 1px solid #1e293b; padding: 9px 11px; border-radius: 10px;
+    }
+    .card-actions {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto;
+      padding-top: 6px; border-top: 1px solid var(--border);
+    }
+
+    .empty, .loading {
+      text-align: center; padding: 48px 20px; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    }
+
+    .auth-box {
+      max-width: 420px; margin: 48px auto; padding: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .auth-box input {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; font-size: 0.9rem;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal h3 { font-size: 1.05rem; }
+    .modal label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    .modal input, .modal textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 11px; border-radius: 9px; font-size: 0.88rem; font-family: inherit;
+    }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #1e293b; border: 1px solid var(--primary);
+      color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 0.85rem;
+      display: none; z-index: 60; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>🎯 Job Radar — Paolo Boroni</h1>
+        <div class="subtitle">Operations &amp; Production Manager • Entro 35 km da Magreta + Full-Remote • RAL ≥ 35k</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="openAddModal()">+ Aggiungi</button>
+        <a class="btn" href="https://docs.google.com/spreadsheets/d/1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos/edit" target="_blank" rel="noopener">📊 Foglio Google</a>
+        <a class="btn" href="https://antigravity.google.com" target="_blank" rel="noopener">🤖 Agente Cloud</a>
+        <button class="btn" onclick="loadData()">↻ Aggiorna</button>
+      </div>
+    </header>
+
+    <div id="authSection" class="auth-box" style="display:none;">
+      <h3>🔐 Accesso Job Radar</h3>
+      <p style="font-size:0.85rem; color:#94a3b8;">Inserisci una sola volta il codice API del tuo Foglio Google (verrà salvato su questo dispositivo).</p>
+      <input id="tokenInput" type="password" placeholder="jr_...">
+      <button class="btn btn-primary" onclick="saveTokenAndLoad()">Salva e Accedi</button>
+    </div>
+
+    <div id="appBody" style="display:none;">
+      <div class="kpi-grid">
+        <div class="kpi active" data-filter="attivi" onclick="setStatusFilter('attivi', this)"><div class="label">Attivi</div><div class="value" id="kpi-attivi">-</div></div>
+        <div class="kpi" data-filter="Nuovo" onclick="setStatusFilter('Nuovo', this)"><div class="label">Nuovi</div><div class="value" id="kpi-nuovi">-</div></div>
+        <div class="kpi" data-filter="Interessante" onclick="setStatusFilter('Interessante', this)"><div class="label">Interessanti</div><div class="value" id="kpi-interessanti">-</div></div>
+        <div class="kpi" data-filter="Candidato" onclick="setStatusFilter('Candidato', this)"><div class="label">Candidati</div><div class="value" id="kpi-candidati">-</div></div>
+        <div class="kpi" data-filter="Archiviato" onclick="setStatusFilter('Archiviato', this)"><div class="label">Archiviati</div><div class="value" id="kpi-archiviati">-</div></div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Cerca per ruolo, azienda, città, note..." oninput="renderCards()">
+        <select id="matchFilter" onchange="renderCards()">
+          <option value="all">Tutti i Match</option>
+          <option value="Altissimo">Solo Match Altissimo</option>
+          <option value="Alto">Match Alto+</option>
+        </select>
+        <select id="ralFilter" onchange="renderCards()">
+          <option value="all">Tutte le RAL</option>
+          <option value="dichiarata">Solo RAL dichiarata (≥ 35k)</option>
+          <option value="nd">RAL non indicata</option>
+        </select>
+      </div>
+
+      <div id="content" class="loading">Caricamento annunci dal database Google Sheets...</div>
+    </div>
+  </div>
+
+  <div id="archiveModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>🗄️ Archivia annuncio</h3>
+      <div id="archiveJobLabel" style="font-size:0.86rem; color:#cbd5e1;"></div>
+      <div>
+        <label for="archiveNote">Motivo / Nota (opzionale)</label>
+        <textarea id="archiveNote" rows="2" placeholder="Es. Scartata - richiede laurea obbligatoria / fuori zona"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeArchiveModal()">Annulla</button>
+        <button class="btn btn-danger" onclick="confirmArchive()">Conferma Archiviazione</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="addModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>➕ Nuovo Annuncio</h3>
+      <div><label>Titolo *</label><input id="fTitolo" placeholder="Es. Production Manager"></div>
+      <div><label>Azienda / Agenzia</label><input id="fAzienda" placeholder="Es. Azienda Metalmeccanica"></div>
+      <div><label>Località</label><input id="fLocalita" placeholder="Es. Sassuolo (MO)"></div>
+      <div><label>Distanza / Modalità</label><input id="fDistanza" placeholder="Es. ~6 km da Magreta (Presenza) / Full-Remote"></div>
+      <div><label>RAL</label><input id="fRal" placeholder="Es. 45.000 € o RAL non indicata"></div>
+      <div><label>Link diretto</label><input id="fLink" placeholder="https://..."></div>
+      <div><label>Note</label><textarea id="fNote" rows="2"></textarea></div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeAddModal()">Annulla</button>
+        <button class="btn btn-primary" onclick="submitManualJob()">Salva nel Database</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxArebG4TbrQgKd7IU0Y_vWcTPI9-pOOjjNnYR_56ye21hEFBVQwWXzKjGcohXmJGD3SQ/exec';
+    const STORAGE_KEY = 'job_radar_paolo_token';
+
+    let allJobs = [];
+    let currentFilter = 'attivi';
+    let archiveTargetId = null;
+
+    function getToken() {
+      const hash = window.location.hash || '';
+      const match = hash.match(/token=([^&]+)/);
+      if (match && match[1]) {
+        const t = decodeURIComponent(match[1]);
+        localStorage.setItem(STORAGE_KEY, t);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        return t;
+      }
+      return localStorage.getItem(STORAGE_KEY) || '';
+    }
+
+    function saveTokenAndLoad() {
+      const val = document.getElementById('tokenInput').value.trim();
+      if (!val) { showToast('Inserisci il codice API'); return; }
+      localStorage.setItem(STORAGE_KEY, val);
+      initApp();
+    }
+
+    function initApp() {
+      const token = getToken();
+      if (!token) {
+        document.getElementById('authSection').style.display = 'flex';
+        document.getElementById('appBody').style.display = 'none';
+        return;
+      }
+      document.getElementById('authSection').style.display = 'none';
+      document.getElementById('appBody').style.display = 'block';
+      loadData();
+    }
+
+    async function apiGet(params) {
+      const qs = new URLSearchParams(Object.assign({ api: '1', token: getToken() }, params));
+      const res = await fetch(API_URL + '?' + qs.toString(), { method: 'GET' });
+      return res.json();
+    }
+
+    async function apiPost(body) {
+      const payload = Object.assign({ token: getToken() }, body);
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function loadData() {
+      const container = document.getElementById('content');
+      container.className = 'loading';
+      container.innerHTML = 'Aggiornamento dal Foglio Google...';
+      try {
+        const data = await apiGet({ action: 'list', status: 'tutti', limit: '500' });
+        if (!data || !data.ok) {
+          if (data && String(data.error || '').toLowerCase().includes('token')) {
+            localStorage.removeItem(STORAGE_KEY);
+            showToast('Codice API non valido, reinseriscilo.');
+            initApp();
+            return;
+          }
+          throw new Error(data ? data.error : 'Risposta non valida');
+        }
+        allJobs = data.jobs || [];
+        updateKpis();
+        renderCards();
+      } catch (err) {
+        container.innerHTML = 'Errore nel caricamento: ' + esc(err.message);
+      }
+    }
+
+    function updateKpis() {
+      document.getElementById('kpi-attivi').textContent = allJobs.filter(j => j.stato !== 'Archiviato').length;
+      document.getElementById('kpi-nuovi').textContent = allJobs.filter(j => j.stato === 'Nuovo').length;
+      document.getElementById('kpi-interessanti').textContent = allJobs.filter(j => j.stato === 'Interessante').length;
+      document.getElementById('kpi-candidati').textContent = allJobs.filter(j => j.stato === 'Candidato' || j.stato === 'Colloquio').length;
+      document.getElementById('kpi-archiviati').textContent = allJobs.filter(j => j.stato === 'Archiviato').length;
+    }
+
+    function setStatusFilter(filter, el) {
+      currentFilter = filter;
+      document.querySelectorAll('.kpi').forEach(k => k.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const matchF = document.getElementById('matchFilter').value;
+      const ralF = document.getElementById('ralFilter').value;
+
+      let list = allJobs.filter(j => {
+        if (currentFilter === 'attivi' && j.stato === 'Archiviato') return false;
+        if (currentFilter === 'Candidato' && j.stato !== 'Candidato' && j.stato !== 'Colloquio') return false;
+        if (currentFilter !== 'attivi' && currentFilter !== 'Candidato' && j.stato !== currentFilter) return false;
+        if (matchF === 'Altissimo' && j.match !== 'Altissimo') return false;
+        if (matchF === 'Alto' && j.match !== 'Altissimo' && j.match !== 'Alto') return false;
+        const isNd = (j.ral || '').toLowerCase().includes('non indicata');
+        if (ralF === 'dichiarata' && isNd) return false;
+        if (ralF === 'nd' && !isNd) return false;
+        if (q) {
+          const hay = [j.id, j.titolo, j.azienda, j.localita, j.distanza, j.ral, j.note, j.fonte].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('content');
+      if (!list.length) {
+        container.className = 'empty';
+        container.innerHTML = 'Nessun annuncio trovato con i filtri attuali.';
+        return;
+      }
+
+      container.className = 'cards';
+      container.innerHTML = list.map(j => {
+        const matchCls = j.match === 'Altissimo' ? 'badge-match-altissimo' : (j.match === 'Alto' ? 'badge-match-alto' : 'badge-match-medio');
+        const statoCls = 'badge-stato-' + (j.stato || 'nuovo').toLowerCase();
+        const isNd = (j.ral || '').toLowerCase().includes('non indicata');
+        const isArchived = j.stato === 'Archiviato';
+        return `
+          <div class="card ${isArchived ? 'archived' : ''}">
+            <div class="card-top">
+              <div class="badges">
+                <span class="badge badge-id">${esc(j.id)}</span>
+                <span class="badge ${matchCls}">Match ${esc(j.match)}</span>
+                <span class="badge ${statoCls}">${esc(j.stato)}</span>
+              </div>
+              <span style="font-size:0.75rem; color:#94a3b8;">${esc(j.data)}</span>
+            </div>
+            <div>
+              <div class="card-title">${esc(j.titolo)}</div>
+              <div class="card-company">${esc(j.azienda)} ${j.fonte ? '• ' + esc(j.fonte) : ''}</div>
+            </div>
+            <div class="meta-row">
+              <span class="pill">📍 ${esc(j.localita)}${j.distanza ? ' (' + esc(j.distanza) + ')' : ''}</span>
+              <span class="pill ${isNd ? 'pill-ral-nd' : 'pill-ral'}">💶 ${esc(j.ral)}</span>
+            </div>
+            ${j.note ? `<div class="notes">${esc(j.note)}</div>` : ''}
+            <div class="card-actions">
+              ${j.link ? `<a class="btn btn-primary btn-sm" href="${esc(j.link)}" target="_blank" rel="noopener">Apri Annuncio ↗</a>` : ''}
+              ${!isArchived ? `
+                <button class="btn btn-star btn-sm" onclick="changeStatus('${esc(j.id)}', 'Interessante', '')">⭐ Interessante</button>
+                <button class="btn btn-ok btn-sm" onclick="changeStatus('${esc(j.id)}', 'Candidato', '')">📨 Candidato</button>
+                <button class="btn btn-danger btn-sm" onclick="openArchiveModal('${esc(j.id)}', '${esc(j.titolo)}')">🗄️ Archivia</button>
+              ` : `
+                <button class="btn btn-sm" onclick="changeStatus('${esc(j.id)}', 'Nuovo', 'Ripristinato')">♻️ Ripristina</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function changeStatus(jobId, newStatus, note) {
+      showToast('Aggiornamento ' + jobId + '...');
+      try {
+        const res = await apiPost({ action: 'update_status', id: jobId, status: newStatus, note: note });
+        if (res && res.ok) {
+          const target = allJobs.find(x => x.id === jobId);
+          if (target) { target.stato = res.job.stato; target.note = res.job.note; }
+          updateKpis(); renderCards();
+          showToast('Aggiornato: ' + jobId + ' → ' + newStatus);
+        } else {
+          showToast('Errore: ' + (res ? res.error : 'sconosciuto'));
+        }
+      } catch (err) {
+        showToast('Errore di rete: ' + err.message);
+      }
+    }
+
+    function openArchiveModal(jobId, title) {
+      archiveTargetId = jobId;
+      document.getElementById('archiveJobLabel').textContent = jobId + ' — ' + title;
+      document.getElementById('archiveNote').value = '';
+      document.getElementById('archiveModal').classList.add('open');
+    }
+    function closeArchiveModal() { document.getElementById('archiveModal').classList.remove('open'); archiveTargetId = null; }
+    function confirmArchive() {
+      if (!archiveTargetId) return;
+      const note = document.getElementById('archiveNote').value.trim();
+      const id = archiveTargetId;
+      closeArchiveModal();
+      changeStatus(id, 'Archiviato', note || 'Archiviato dall\'app');
+    }
+
+    function openAddModal() { document.getElementById('addModal').classList.add('open'); }
+    function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+
+    async function submitManualJob() {
+      const titolo = document.getElementById('fTitolo').value.trim();
+      if (!titolo) { showToast('Inserisci almeno il titolo'); return; }
+      const job = {
+        titolo: titolo,
+        azienda: document.getElementById('fAzienda').value.trim() || 'Non specificata',
+        localita: document.getElementById('fLocalita').value.trim(),
+        distanza: document.getElementById('fDistanza').value.trim(),
+        ral: document.getElementById('fRal').value.trim() || 'RAL non indicata',
+        link: document.getElementById('fLink').value.trim(),
+        note: document.getElementById('fNote').value.trim(),
+        fonte: 'Manuale', match: 'Alto', stato: 'Nuovo'
+      };
+      closeAddModal();
+      showToast('Salvataggio annuncio...');
+      try {
+        const res = await apiPost({ action: 'add', job: job });
+        if (res && res.ok) { showToast('Annuncio aggiunto!'); loadData(); }
+        else { showToast('Errore: ' + (res ? res.error : 'sconosciuto')); }
+      } catch (err) {
+        showToast('Errore: ' + err.message);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
