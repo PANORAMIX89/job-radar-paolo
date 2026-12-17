@@ -66,19 +66,26 @@
     .btn-star:hover { background: rgba(245, 158, 11, 0.2); }
     .btn-ok { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
     .btn-ok:hover { background: rgba(16, 185, 129, 0.2); }
+    .btn-purple { color: #d8b4fe; border-color: rgba(168, 85, 247, 0.4); background: rgba(168, 85, 247, 0.12); }
+    .btn-purple:hover { background: rgba(168, 85, 247, 0.24); }
+    .btn-gold { color: #fde047; border-color: rgba(234, 179, 8, 0.45); background: rgba(234, 179, 8, 0.14); }
+    .btn-gold:hover { background: rgba(234, 179, 8, 0.25); }
 
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+      gap: 9px; margin-bottom: 16px;
     }
     .kpi {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 14px; cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease;
+      padding: 11px 12px; cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease;
     }
     .kpi:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .kpi.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.12); }
-    .kpi .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 2px; }
+    .kpi.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.14); }
+    .kpi[data-filter="Colloquio"].active { border-color: #a855f7; background: rgba(168, 85, 247, 0.16); }
+    .kpi[data-filter="Scelto"].active { border-color: #eab308; background: rgba(234, 179, 8, 0.15); }
+    .kpi[data-filter="Archiviato"].active { border-color: var(--rose); background: rgba(244, 63, 94, 0.12); }
+    .kpi .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    .kpi .value { font-size: 1.5rem; font-weight: 700; margin-top: 2px; }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
     .search-wrap { position: relative; flex: 1 1 260px; display: flex; align-items: center; }
@@ -111,6 +118,8 @@
     }
     .card:hover { border-color: #3b4d68; }
     .card.archived { opacity: 0.68; }
+    .card.card-colloquio { border-color: rgba(168, 85, 247, 0.45); }
+    .card.card-scelto { border-color: rgba(234, 179, 8, 0.55); background: linear-gradient(180deg, rgba(234, 179, 8, 0.06) 0%, var(--surface) 45%); }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .badge { font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; border: 1px solid transparent; }
@@ -120,8 +129,30 @@
     .badge-match-medio { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
     .badge-stato-nuovo { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
     .badge-stato-interessante { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-    .badge-stato-candidato, .badge-stato-colloquio { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .badge-stato-candidato { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .badge-stato-colloquio { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; border-color: rgba(168, 85, 247, 0.4); }
+    .badge-stato-scelto { background: rgba(234, 179, 8, 0.22); color: #fde047; border-color: rgba(234, 179, 8, 0.45); }
     .badge-stato-archiviato { background: rgba(244, 63, 94, 0.15); color: #fda4af; }
+
+    .interview-banner {
+      background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.38);
+      border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .interview-banner-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .interview-when { font-size: 0.86rem; font-weight: 700; color: #f3e8ff; }
+    .interview-countdown {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(168, 85, 247, 0.28); color: #e9d5ff;
+    }
+    .interview-countdown.today { background: rgba(245, 158, 11, 0.28); color: #fde047; }
+    .interview-countdown.past { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    .interview-banner-sub { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: #d8b4fe; }
+    .cal-link {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600;
+      color: #c4b5fd; text-decoration: none; padding: 3px 8px; border-radius: 7px;
+      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+    .cal-link:hover { background: rgba(168, 85, 247, 0.25); color: #fff; }
 
     .card-title { font-size: 1.04rem; font-weight: 700; color: #fff; }
     .card-company { font-size: 0.88rem; color: #cbd5e1; font-weight: 500; }
@@ -132,7 +163,7 @@
 
     .notes {
       font-size: 0.82rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.65);
-      border: 1px solid #1e293b; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid #1e293b; padding: 9px 11px; border-radius: 10px; white-space: pre-line;
     }
     .card-actions {
       display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto;
@@ -157,21 +188,39 @@
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 12px;
+      padding: 20px; width: 100%; max-width: 470px; display: flex; flex-direction: column; gap: 12px;
     }
     .modal h3 { font-size: 1.05rem; }
     .modal label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
-    .modal input, .modal textarea {
+    .modal input, .modal textarea, .modal select {
       width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
       padding: 9px 11px; border-radius: 9px; font-size: 0.88rem; font-family: inherit;
     }
+    .modal-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-check {
+      display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #e2e8f0;
+      cursor: pointer; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3);
+      padding: 9px 11px; border-radius: 9px;
+    }
+    .modal-check input[type="checkbox"] { width: 17px; height: 17px; accent-color: #a855f7; }
+    .outcome-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .outcome-choice {
+      padding: 10px 11px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); cursor: pointer; text-align: left;
+      font-size: 0.82rem; font-weight: 600; transition: all 0.15s ease;
+    }
+    .outcome-choice small { display: block; font-weight: 400; font-size: 0.72rem; margin-top: 2px; color: var(--muted); }
+    .outcome-choice.selected-next { border-color: #a855f7; background: rgba(168, 85, 247, 0.16); color: #f3e8ff; }
+    .outcome-choice.selected-won { border-color: #eab308; background: rgba(234, 179, 8, 0.16); color: #fef08a; }
     .modal-existing-note {
       font-size: 0.8rem; color: #94a3b8; background: rgba(15, 23, 42, 0.75);
       border: 1px solid #1e293b; border-radius: 8px; padding: 8px 10px; display: none;
+      max-height: 92px; overflow-y: auto;
     }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
 
@@ -207,11 +256,12 @@
 
     <div id="appBody" style="display:none;">
       <div class="kpi-grid">
-        <div class="kpi active" data-filter="attivi" onclick="setStatusFilter('attivi', this)"><div class="label">Attivi</div><div class="value" id="kpi-attivi">-</div></div>
-        <div class="kpi" data-filter="Nuovo" onclick="setStatusFilter('Nuovo', this)"><div class="label">Nuovi</div><div class="value" id="kpi-nuovi">-</div></div>
-        <div class="kpi" data-filter="Interessante" onclick="setStatusFilter('Interessante', this)"><div class="label">Interessanti</div><div class="value" id="kpi-interessanti">-</div></div>
-        <div class="kpi" data-filter="Candidato" onclick="setStatusFilter('Candidato', this)"><div class="label">Candidati</div><div class="value" id="kpi-candidati">-</div></div>
-        <div class="kpi" data-filter="Archiviato" onclick="setStatusFilter('Archiviato', this)"><div class="label">Archiviati</div><div class="value" id="kpi-archiviati">-</div></div>
+        <div class="kpi active" data-filter="Nuovo" onclick="setStatusFilter('Nuovo', this)"><div class="label">🆕 Nuovi</div><div class="value" id="kpi-nuovi">-</div></div>
+        <div class="kpi" data-filter="Interessante" onclick="setStatusFilter('Interessante', this)"><div class="label">⭐ Interessanti</div><div class="value" id="kpi-interessanti">-</div></div>
+        <div class="kpi" data-filter="Candidato" onclick="setStatusFilter('Candidato', this)"><div class="label">📨 Candidati</div><div class="value" id="kpi-candidati">-</div></div>
+        <div class="kpi" data-filter="Colloquio" onclick="setStatusFilter('Colloquio', this)"><div class="label">🤝 Colloqui</div><div class="value" id="kpi-colloqui">-</div></div>
+        <div class="kpi" data-filter="Scelto" onclick="setStatusFilter('Scelto', this)"><div class="label">🏆 Scelto</div><div class="value" id="kpi-scelto">-</div></div>
+        <div class="kpi" data-filter="Archiviato" onclick="setStatusFilter('Archiviato', this)"><div class="label">🗄️ Archiviati</div><div class="value" id="kpi-archiviati">-</div></div>
       </div>
 
       <div class="toolbar">
@@ -250,6 +300,47 @@
       <h3 id="statusModalTitle">📝 Aggiorna stato</h3>
       <div id="statusJobLabel" style="font-size:0.86rem; color:#cbd5e1;"></div>
       <div id="statusExistingNote" class="modal-existing-note"></div>
+
+      <div id="outcomeChoiceSection" style="display:none;">
+        <label>Come procede dopo il colloquio?</label>
+        <div class="outcome-choices">
+          <button type="button" id="choiceNextStep" class="outcome-choice selected-next" onclick="selectPositiveOutcome('next')">
+            🔄 Prossimo step
+            <small>Fissa 2°/3° colloquio</small>
+          </button>
+          <button type="button" id="choiceWon" class="outcome-choice" onclick="selectPositiveOutcome('won')">
+            🏆 Mi hanno scelto!
+            <small>Offerta / Assunzione</small>
+          </button>
+        </div>
+      </div>
+
+      <label id="hasInterviewWrap" class="modal-check" style="display:none;">
+        <input type="checkbox" id="hasInterviewCheck" onchange="toggleCandidatoInterview()">
+        <span>🤝 Ho già fissato una data di colloquio</span>
+      </label>
+
+      <div id="interviewFields" style="display:none; flex-direction:column; gap:10px;">
+        <div class="modal-row-2">
+          <div>
+            <label for="interviewDate">📅 Data colloquio *</label>
+            <input type="date" id="interviewDate">
+          </div>
+          <div>
+            <label for="interviewTime">⏰ Ora</label>
+            <input type="time" id="interviewTime" value="10:00">
+          </div>
+        </div>
+        <div>
+          <label for="interviewMode">📍 Modalità</label>
+          <select id="interviewMode">
+            <option value="In presenza">In presenza</option>
+            <option value="Videochiamata">Videochiamata (Teams / Meet / Zoom)</option>
+            <option value="Telefonico">Telefonico</option>
+          </select>
+        </div>
+      </div>
+
       <div>
         <label id="statusNoteLabel" for="statusNote">Nota (opzionale)</label>
         <textarea id="statusNote" rows="3" placeholder="Inserisci una nota..."></textarea>
@@ -285,9 +376,10 @@
     const STORAGE_KEY = 'job_radar_paolo_token';
 
     let allJobs = [];
-    let currentFilter = 'attivi';
+    let currentFilter = 'Nuovo';
     let modalTargetId = null;
-    let modalTargetStatus = null;
+    let modalActionType = null; // 'Interessante' | 'Candidato' | 'Colloquio' | 'EsitoPositivo' | 'EsitoNegativo' | 'Archiviato'
+    let positiveOutcomeChoice = 'next'; // 'next' | 'won'
 
     function normalizeText(s) {
       return String(s || '')
@@ -301,21 +393,18 @@
     function formatDateIT(raw) {
       if (!raw) return '';
       const s = String(raw).trim();
-      // Already DD/MM/YYYY or D/M/YYYY
       const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
       if (dmy) {
         return dmy[1].padStart(2, '0') + '/' + dmy[2].padStart(2, '0') + '/' + dmy[3];
       }
-      // ISO YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss...
       const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/);
       if (iso) {
         if (s.includes('T') && s.endsWith('Z')) {
           const dt = new Date(s);
           if (!isNaN(dt.getTime())) {
-            const parts = new Intl.DateTimeFormat('it-IT', {
+            return new Intl.DateTimeFormat('it-IT', {
               timeZone: 'Europe/Rome', day: '2-digit', month: '2-digit', year: 'numeric'
             }).format(dt);
-            return parts;
           }
         }
         return iso[3] + '/' + iso[2] + '/' + iso[1];
@@ -329,16 +418,89 @@
       return s;
     }
 
+    function isoToDmy(isoDate) {
+      if (!isoDate) return '';
+      const m = String(isoDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? (m[3] + '/' + m[2] + '/' + m[1]) : isoDate;
+    }
+
+    function dmyToIso(dmyDate) {
+      if (!dmyDate) return '';
+      const m = String(dmyDate).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      return m ? (m[3] + '-' + m[2] + '-' + m[1]) : '';
+    }
+
+    function parseLatestInterview(note) {
+      if (!note) return null;
+      const regex = /\[COLLOQUIO:\s*(\d{2}\/\d{2}\/\d{4})(?:\s*\|\s*(\d{2}:\d{2}))?(?:\s*\|\s*([^\]]+))?\]/gi;
+      let match = null;
+      let last = null;
+      while ((match = regex.exec(String(note))) !== null) {
+        last = match;
+      }
+      if (!last) return null;
+      const dmy = last[1];
+      const time = last[2] || '';
+      const mode = (last[3] || 'In presenza').trim();
+      const parts = dmy.split('/');
+      const dt = new Date(
+        parseInt(parts[2], 10),
+        parseInt(parts[1], 10) - 1,
+        parseInt(parts[0], 10),
+        time ? parseInt(time.split(':')[0], 10) : 9,
+        time ? parseInt(time.split(':')[1], 10) : 0
+      );
+      return { dmy, iso: dmyToIso(dmy), time, mode, timestamp: isNaN(dt.getTime()) ? Infinity : dt.getTime(), dateObj: dt };
+    }
+
+    function getInterviewCountdown(info) {
+      if (!info || !isFinite(info.timestamp)) return { label: '', cls: '' };
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const targetMid = new Date(info.dateObj.getFullYear(), info.dateObj.getMonth(), info.dateObj.getDate()).getTime();
+      const diffDays = Math.round((targetMid - todayMid) / 86400000);
+      if (diffDays === 0) return { label: 'Oggi!', cls: 'today' };
+      if (diffDays === 1) return { label: 'Domani', cls: 'today' };
+      if (diffDays > 1) return { label: 'Tra ' + diffDays + ' giorni', cls: '' };
+      if (diffDays === -1) return { label: 'Ieri', cls: 'past' };
+      return { label: Math.abs(diffDays) + ' gg fa', cls: 'past' };
+    }
+
+    function buildGoogleCalendarUrl(job, info) {
+      if (!info || !info.iso) return '';
+      const ymd = info.iso.replace(/-/g, '');
+      const hhmm = (info.time || '10:00').replace(':', '');
+      const startHour = parseInt((info.time || '10:00').split(':')[0], 10);
+      const startMin = parseInt((info.time || '10:00').split(':')[1], 10);
+      const endHour = String((startHour + 1) % 24).padStart(2, '0');
+      const endMin = String(startMin).padStart(2, '0');
+      const dates = `${ymd}T${hhmm}00/${ymd}T${endHour}${endMin}00`;
+      const title = `Colloquio: ${job.titolo} — ${job.azienda}`;
+      const details = [
+        `Modalità: ${info.mode}`,
+        job.ral ? `RAL: ${job.ral}` : '',
+        job.link ? `Annuncio: ${job.link}` : '',
+        job.note ? `Note: ${job.note}` : ''
+      ].filter(Boolean).join('\n');
+      const qs = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: title,
+        dates: dates,
+        details: details,
+        location: info.mode === 'In presenza' ? (job.localita || '') : info.mode,
+        ctz: 'Europe/Rome'
+      });
+      return 'https://calendar.google.com/calendar/render?' + qs.toString();
+    }
+
     function extractCityLabel(localita) {
       if (!localita) return '';
-      const clean = String(localita).trim();
-      if (!clean) return '';
-      // Keep main city/location clean (e.g. "Modena (MO)" -> "Modena (MO)")
-      return clean;
+      return String(localita).trim();
     }
 
     function indexJob(j) {
       j._dataIT = formatDateIT(j.data);
+      j._interview = parseLatestInterview(j.note);
       j._titleNorm = normalizeText(j.titolo);
       j._cityNorm = normalizeText((j.localita || '') + ' ' + (j.distanza || ''));
       j._companyNorm = normalizeText((j.azienda || '') + ' ' + (j.fonte || ''));
@@ -369,7 +531,6 @@
         if (j.azienda) suggestionSet.add(String(j.azienda).trim());
       });
 
-      // Populate dynamic city filter preserving selection
       const citySel = document.getElementById('cityFilter');
       const prevCity = citySel.value || 'all';
       const sortedCities = Array.from(citiesMap.entries()).sort((a, b) => a[1].label.localeCompare(b[1].label, 'it'));
@@ -379,7 +540,6 @@
         citySel.value = prevCity;
       }
 
-      // Populate instant search suggestions datalist (roles + cities + companies)
       const dl = document.getElementById('searchSuggestions');
       const sortedSuggestions = Array.from(suggestionSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'it'));
       dl.innerHTML = sortedSuggestions.map(s => `<option value="${esc(s)}"></option>`).join('');
@@ -457,10 +617,11 @@
     }
 
     function updateKpis() {
-      document.getElementById('kpi-attivi').textContent = allJobs.filter(j => j.stato !== 'Archiviato').length;
-      document.getElementById('kpi-nuovi').textContent = allJobs.filter(j => j.stato === 'Nuovo').length;
+      document.getElementById('kpi-nuovi').textContent = allJobs.filter(j => (j.stato || 'Nuovo') === 'Nuovo').length;
       document.getElementById('kpi-interessanti').textContent = allJobs.filter(j => j.stato === 'Interessante').length;
-      document.getElementById('kpi-candidati').textContent = allJobs.filter(j => j.stato === 'Candidato' || j.stato === 'Colloquio').length;
+      document.getElementById('kpi-candidati').textContent = allJobs.filter(j => j.stato === 'Candidato').length;
+      document.getElementById('kpi-colloqui').textContent = allJobs.filter(j => j.stato === 'Colloquio').length;
+      document.getElementById('kpi-scelto').textContent = allJobs.filter(j => j.stato === 'Scelto').length;
       document.getElementById('kpi-archiviati').textContent = allJobs.filter(j => j.stato === 'Archiviato').length;
     }
 
@@ -494,6 +655,53 @@
       renderCards();
     }
 
+    function renderActionButtons(j) {
+      const st = j.stato || 'Nuovo';
+      const openLink = j.link ? `<a class="btn btn-primary btn-sm" href="${esc(j.link)}" target="_blank" rel="noopener">Apri Annuncio ↗</a>` : '';
+      if (st === 'Nuovo') {
+        return `
+          ${openLink}
+          <button class="btn btn-star btn-sm" onclick="openActionModal('${esc(j.id)}', 'Interessante')">⭐ Interessante</button>
+          <button class="btn btn-ok btn-sm" onclick="openActionModal('${esc(j.id)}', 'Candidato')">📨 Candidato</button>
+          <button class="btn btn-purple btn-sm" onclick="openActionModal('${esc(j.id)}', 'Colloquio')">🤝 Colloquio</button>
+          <button class="btn btn-danger btn-sm" onclick="openActionModal('${esc(j.id)}', 'Archiviato')">🗄️ Archivia</button>
+        `;
+      }
+      if (st === 'Interessante') {
+        return `
+          ${openLink}
+          <button class="btn btn-ok btn-sm" onclick="openActionModal('${esc(j.id)}', 'Candidato')">📨 Candidato</button>
+          <button class="btn btn-purple btn-sm" onclick="openActionModal('${esc(j.id)}', 'Colloquio')">🤝 Colloquio</button>
+          <button class="btn btn-danger btn-sm" onclick="openActionModal('${esc(j.id)}', 'Archiviato')">🗄️ Archivia</button>
+        `;
+      }
+      if (st === 'Candidato') {
+        return `
+          ${openLink}
+          <button class="btn btn-purple btn-sm" onclick="openActionModal('${esc(j.id)}', 'Colloquio')">🤝 Colloquio ottenuto</button>
+          <button class="btn btn-danger btn-sm" onclick="openActionModal('${esc(j.id)}', 'Archiviato')">🗄️ Archivia</button>
+        `;
+      }
+      if (st === 'Colloquio') {
+        return `
+          ${openLink}
+          <button class="btn btn-ok btn-sm" onclick="openActionModal('${esc(j.id)}', 'EsitoPositivo')">✅ Andato bene</button>
+          <button class="btn btn-danger btn-sm" onclick="openActionModal('${esc(j.id)}', 'EsitoNegativo')">❌ Andato male</button>
+          <button class="btn btn-purple btn-sm" onclick="openActionModal('${esc(j.id)}', 'Colloquio')">✏️ Modifica data</button>
+        `;
+      }
+      if (st === 'Scelto') {
+        return `
+          ${openLink}
+          <button class="btn btn-danger btn-sm" onclick="openActionModal('${esc(j.id)}', 'Archiviato')">🗄️ Archivia</button>
+        `;
+      }
+      return `
+        ${openLink}
+        <button class="btn btn-sm" onclick="changeStatus('${esc(j.id)}', 'Nuovo', 'Ripristinato')">♻️ Ripristina</button>
+      `;
+    }
+
     function renderCards() {
       const rawQ = document.getElementById('searchInput').value;
       const qNorm = normalizeText(rawQ);
@@ -505,9 +713,8 @@
       let scored = [];
       for (let i = 0; i < allJobs.length; i++) {
         const j = allJobs[i];
-        if (currentFilter === 'attivi' && j.stato === 'Archiviato') continue;
-        if (currentFilter === 'Candidato' && j.stato !== 'Candidato' && j.stato !== 'Colloquio') continue;
-        if (currentFilter !== 'attivi' && currentFilter !== 'Candidato' && j.stato !== currentFilter) continue;
+        const st = j.stato || 'Nuovo';
+        if (st !== currentFilter) continue;
         if (cityF !== 'all' && normalizeText(extractCityLabel(j.localita)) !== cityF) continue;
         if (matchF === 'Altissimo' && j.match !== 'Altissimo') continue;
         if (matchF === 'Alto' && j.match !== 'Altissimo' && j.match !== 'Alto') continue;
@@ -532,38 +739,68 @@
 
       if (tokens.length) {
         scored.sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+      } else if (currentFilter === 'Colloquio') {
+        scored.sort((a, b) => {
+          const ta = a.job._interview ? a.job._interview.timestamp : Infinity;
+          const tb = b.job._interview ? b.job._interview.timestamp : Infinity;
+          return ta - tb;
+        });
       }
       const list = scored.map(x => x.job);
 
       const hasSubFilter = Boolean(tokens.length || cityF !== 'all' || matchF !== 'all' || ralF !== 'all');
       const resultsBar = document.getElementById('resultsBar');
       resultsBar.style.display = 'flex';
+      const tabTotal = allJobs.filter(j => (j.stato || 'Nuovo') === currentFilter).length;
       document.getElementById('resultsCount').innerHTML =
-        `Mostrati <strong>${list.length}</strong> di <strong>${allJobs.length}</strong> annunci` +
+        `Mostrati <strong>${list.length}</strong> di <strong>${tabTotal}</strong> in <strong>${esc(currentFilter)}</strong>` +
         (tokens.length ? ` per "<strong>${esc(rawQ.trim())}</strong>"` : '');
       document.getElementById('resetFiltersBtn').style.display = hasSubFilter ? 'inline-flex' : 'none';
 
       const container = document.getElementById('content');
       if (!list.length) {
         container.className = 'empty';
-        container.innerHTML = 'Nessun annuncio trovato con i filtri attuali.';
+        container.innerHTML = currentFilter === 'Nuovo' && !hasSubFilter
+          ? '🎉 Nessun annuncio nuovo da valutare! Tutto smistato.'
+          : 'Nessun annuncio trovato in questa sezione con i filtri attuali.';
         return;
       }
 
       container.className = 'cards';
       container.innerHTML = list.map(j => {
+        const st = j.stato || 'Nuovo';
         const matchCls = j.match === 'Altissimo' ? 'badge-match-altissimo' : (j.match === 'Alto' ? 'badge-match-alto' : 'badge-match-medio');
-        const statoCls = 'badge-stato-' + (j.stato || 'nuovo').toLowerCase();
+        const statoCls = 'badge-stato-' + st.toLowerCase();
         const isNd = (j.ral || '').toLowerCase().includes('non indicata');
-        const isArchived = j.stato === 'Archiviato';
+        const extraCardCls = st === 'Archiviato' ? 'archived' : (st === 'Colloquio' ? 'card-colloquio' : (st === 'Scelto' ? 'card-scelto' : ''));
         const dataDisplay = j._dataIT || formatDateIT(j.data);
+
+        let interviewHtml = '';
+        if (st === 'Colloquio' && j._interview) {
+          const info = j._interview;
+          const cd = getInterviewCountdown(info);
+          const calUrl = buildGoogleCalendarUrl(j, info);
+          interviewHtml = `
+            <div class="interview-banner">
+              <div class="interview-banner-top">
+                <span class="interview-when">📅 ${esc(info.dmy)}${info.time ? ' • ⏰ ' + esc(info.time) : ''}</span>
+                ${cd.label ? `<span class="interview-countdown ${cd.cls}">${esc(cd.label)}</span>` : ''}
+              </div>
+              <div class="interview-banner-sub">
+                <span>📍 ${esc(info.mode)}</span>
+                ${calUrl ? `<a class="cal-link" href="${esc(calUrl)}" target="_blank" rel="noopener">📆 Salva su Calendar</a>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
         return `
-          <div class="card ${isArchived ? 'archived' : ''}">
+          <div class="card ${extraCardCls}">
             <div class="card-top">
               <div class="badges">
                 <span class="badge badge-id">${esc(j.id)}</span>
                 <span class="badge ${matchCls}">Match ${esc(j.match)}</span>
-                <span class="badge ${statoCls}">${esc(j.stato)}</span>
+                <span class="badge ${statoCls}">${esc(st)}</span>
               </div>
               <span style="font-size:0.75rem; color:#94a3b8;">${esc(dataDisplay)}</span>
             </div>
@@ -571,20 +808,14 @@
               <div class="card-title">${esc(j.titolo)}</div>
               <div class="card-company">${esc(j.azienda)} ${j.fonte ? '• ' + esc(j.fonte) : ''}</div>
             </div>
+            ${interviewHtml}
             <div class="meta-row">
               <span class="pill">📍 ${esc(j.localita)}${j.distanza ? ' (' + esc(j.distanza) + ')' : ''}</span>
               <span class="pill ${isNd ? 'pill-ral-nd' : 'pill-ral'}">💶 ${esc(j.ral)}</span>
             </div>
             ${j.note ? `<div class="notes">${esc(j.note)}</div>` : ''}
             <div class="card-actions">
-              ${j.link ? `<a class="btn btn-primary btn-sm" href="${esc(j.link)}" target="_blank" rel="noopener">Apri Annuncio ↗</a>` : ''}
-              ${!isArchived ? `
-                <button class="btn btn-star btn-sm" onclick="openStatusModal('${esc(j.id)}', 'Interessante')">⭐ Interessante</button>
-                <button class="btn btn-ok btn-sm" onclick="changeStatus('${esc(j.id)}', 'Candidato', '')">📨 Candidato</button>
-                <button class="btn btn-danger btn-sm" onclick="openStatusModal('${esc(j.id)}', 'Archiviato')">🗄️ Archivia</button>
-              ` : `
-                <button class="btn btn-sm" onclick="changeStatus('${esc(j.id)}', 'Nuovo', 'Ripristinato')">♻️ Ripristina</button>
-              `}
+              ${renderActionButtons(j)}
             </div>
           </div>
         `;
@@ -598,12 +829,13 @@
         if (res && res.ok) {
           const target = allJobs.find(x => x.id === jobId);
           if (target) {
-            target.stato = res.job.stato;
-            target.note = res.job.note;
+            target.stato = (res.job && res.job.stato) ? res.job.stato : newStatus;
+            target.note = (res.job && typeof res.job.note === 'string') ? res.job.note : (note || target.note);
             indexJob(target);
           }
-          updateKpis(); renderCards();
-          showToast('Aggiornato: ' + jobId + ' → ' + newStatus);
+          updateKpis();
+          renderCards();
+          showToast('Spostato: ' + jobId + ' → ' + newStatus);
         } else {
           showToast('Errore: ' + (res ? res.error : 'sconosciuto'));
         }
@@ -612,52 +844,185 @@
       }
     }
 
-    function openStatusModal(jobId, targetStatus) {
+    function toggleCandidatoInterview() {
+      const checked = document.getElementById('hasInterviewCheck').checked;
+      document.getElementById('interviewFields').style.display = checked ? 'flex' : 'none';
+      const btn = document.getElementById('statusConfirmBtn');
+      btn.className = 'btn ' + (checked ? 'btn-purple' : 'btn-ok');
+      btn.textContent = checked ? 'Salva Colloquio' : 'Conferma Candidatura';
+    }
+
+    function selectPositiveOutcome(choice) {
+      positiveOutcomeChoice = choice;
+      const nextBtn = document.getElementById('choiceNextStep');
+      const wonBtn = document.getElementById('choiceWon');
+      nextBtn.className = 'outcome-choice' + (choice === 'next' ? ' selected-next' : '');
+      wonBtn.className = 'outcome-choice' + (choice === 'won' ? ' selected-won' : '');
+
+      const interviewFields = document.getElementById('interviewFields');
+      const noteLabel = document.getElementById('statusNoteLabel');
+      const noteEl = document.getElementById('statusNote');
+      const confirmBtn = document.getElementById('statusConfirmBtn');
+
+      if (choice === 'next') {
+        interviewFields.style.display = 'flex';
+        noteLabel.textContent = 'Appunti sul colloquio appena fatto / prossimo step';
+        noteEl.placeholder = 'Es. 1° colloquio HR positivo, 2° colloquio tecnico con Direttore di Stabilimento';
+        confirmBtn.className = 'btn btn-purple';
+        confirmBtn.textContent = 'Salva Prossimo Colloquio';
+      } else {
+        interviewFields.style.display = 'none';
+        noteLabel.textContent = 'Dettagli offerta / RAL / data inizio (opzionale)';
+        noteEl.placeholder = 'Es. Offerta ricevuta 50k + auto, partenza a gennaio';
+        confirmBtn.className = 'btn btn-gold';
+        confirmBtn.textContent = '🏆 Segna come Scelto';
+      }
+    }
+
+    function openActionModal(jobId, actionType) {
       const job = allJobs.find(x => x.id === jobId);
       modalTargetId = jobId;
-      modalTargetStatus = targetStatus;
-      const isArchive = targetStatus === 'Archiviato';
+      modalActionType = actionType;
 
-      document.getElementById('statusModalTitle').textContent = isArchive ? '🗄️ Archivia annuncio' : '⭐ Segna come Interessante';
-      document.getElementById('statusJobLabel').textContent = job ? (job.id + ' — ' + job.titolo) : jobId;
-
+      const titleEl = document.getElementById('statusModalTitle');
+      const jobLabelEl = document.getElementById('statusJobLabel');
       const existingEl = document.getElementById('statusExistingNote');
+      const outcomeSec = document.getElementById('outcomeChoiceSection');
+      const hasIntWrap = document.getElementById('hasInterviewWrap');
+      const hasIntCheck = document.getElementById('hasInterviewCheck');
+      const intFields = document.getElementById('interviewFields');
+      const dateEl = document.getElementById('interviewDate');
+      const timeEl = document.getElementById('interviewTime');
+      const modeEl = document.getElementById('interviewMode');
+      const noteLabel = document.getElementById('statusNoteLabel');
+      const noteEl = document.getElementById('statusNote');
+      const confirmBtn = document.getElementById('statusConfirmBtn');
+
+      jobLabelEl.textContent = job ? (job.id + ' — ' + job.titolo) : jobId;
       if (job && job.note) {
-        existingEl.textContent = 'Nota attuale: ' + job.note;
+        existingEl.textContent = 'Note attuali: ' + job.note;
         existingEl.style.display = 'block';
       } else {
         existingEl.style.display = 'none';
       }
 
-      document.getElementById('statusNoteLabel').textContent = isArchive ? 'Motivo / Nota (opzionale)' : 'Nota su questo annuncio (opzionale)';
-      const noteEl = document.getElementById('statusNote');
+      // Reset sections
+      outcomeSec.style.display = 'none';
+      hasIntWrap.style.display = 'none';
+      hasIntCheck.checked = false;
+      intFields.style.display = 'none';
       noteEl.value = '';
-      noteEl.placeholder = isArchive
-        ? 'Es. Scartata - richiede laurea obbligatoria / fuori zona'
-        : 'Es. Ottima azienda vicino casa, contattare / inviare CV aggiornato';
 
-      const confirmBtn = document.getElementById('statusConfirmBtn');
-      confirmBtn.className = 'btn ' + (isArchive ? 'btn-danger' : 'btn-star');
-      confirmBtn.textContent = isArchive ? 'Conferma Archiviazione' : 'Salva come Interessante';
+      // Default tomorrow for date picker
+      const tmr = new Date(Date.now() + 86400000);
+      const defaultIso = tmr.toISOString().slice(0, 10);
+      dateEl.value = (job && job._interview && job._interview.iso) ? job._interview.iso : defaultIso;
+      timeEl.value = (job && job._interview && job._interview.time) ? job._interview.time : '10:00';
+      modeEl.value = (job && job._interview && job._interview.mode) ? job._interview.mode : 'In presenza';
+
+      if (actionType === 'Interessante') {
+        titleEl.textContent = '⭐ Segna come Interessante';
+        noteLabel.textContent = 'Nota su questo annuncio (opzionale)';
+        noteEl.placeholder = 'Es. Ottima azienda vicino casa, inviare CV aggiornato';
+        confirmBtn.className = 'btn btn-star';
+        confirmBtn.textContent = 'Salva come Interessante';
+      } else if (actionType === 'Candidato') {
+        titleEl.textContent = '📨 Registra Candidatura';
+        hasIntWrap.style.display = 'flex';
+        noteLabel.textContent = 'Nota candidatura (opzionale)';
+        noteEl.placeholder = 'Es. Candidato su LinkedIn / inviato CV via email';
+        confirmBtn.className = 'btn btn-ok';
+        confirmBtn.textContent = 'Conferma Candidatura';
+      } else if (actionType === 'Colloquio') {
+        const isEdit = job && job.stato === 'Colloquio';
+        titleEl.textContent = isEdit ? '✏️ Modifica data colloquio' : '🤝 Colloquio ottenuto';
+        intFields.style.display = 'flex';
+        noteLabel.textContent = 'Dettagli colloquio (referente, indirizzo, link Teams/Meet)';
+        noteEl.placeholder = 'Es. Colloquio con Dott. Rossi HR, portare CV cartaceo';
+        confirmBtn.className = 'btn btn-purple';
+        confirmBtn.textContent = isEdit ? 'Aggiorna Colloquio' : 'Salva Colloquio';
+      } else if (actionType === 'EsitoPositivo') {
+        titleEl.textContent = '✅ Colloquio andato bene!';
+        outcomeSec.style.display = 'block';
+        dateEl.value = defaultIso;
+        selectPositiveOutcome('next');
+      } else if (actionType === 'EsitoNegativo') {
+        titleEl.textContent = '❌ Colloquio andato male';
+        noteLabel.textContent = 'Motivo / Feedback ricevuto (opzionale)';
+        noteEl.placeholder = 'Es. RAL sotto target / scelto candidato interno / ruolo diverso';
+        confirmBtn.className = 'btn btn-danger';
+        confirmBtn.textContent = 'Archivia con Esito Negativo';
+      } else if (actionType === 'Archiviato') {
+        titleEl.textContent = '🗄️ Archivia annuncio';
+        noteLabel.textContent = 'Motivo / Nota (opzionale)';
+        noteEl.placeholder = 'Es. Scartata - richiede laurea obbligatoria / fuori zona';
+        confirmBtn.className = 'btn btn-danger';
+        confirmBtn.textContent = 'Conferma Archiviazione';
+      }
 
       document.getElementById('statusModal').classList.add('open');
-      setTimeout(() => noteEl.focus(), 50);
+      setTimeout(() => (intFields.style.display === 'flex' ? dateEl.focus() : noteEl.focus()), 50);
     }
 
     function closeStatusModal() {
       document.getElementById('statusModal').classList.remove('open');
       modalTargetId = null;
-      modalTargetStatus = null;
+      modalActionType = null;
+    }
+
+    function buildInterviewTag() {
+      const isoDate = document.getElementById('interviewDate').value;
+      if (!isoDate) {
+        showToast('Inserisci la data del colloquio!');
+        return null;
+      }
+      const dmy = isoToDmy(isoDate);
+      const time = document.getElementById('interviewTime').value || '10:00';
+      const mode = document.getElementById('interviewMode').value || 'In presenza';
+      return `[COLLOQUIO: ${dmy} | ${time} | ${mode}]`;
     }
 
     function confirmStatusModal() {
-      if (!modalTargetId || !modalTargetStatus) return;
-      const note = document.getElementById('statusNote').value.trim();
+      if (!modalTargetId || !modalActionType) return;
       const id = modalTargetId;
-      const status = modalTargetStatus;
+      const action = modalActionType;
+      const userNote = document.getElementById('statusNote').value.trim();
+
+      let targetStatus = action;
+      let finalNote = userNote;
+
+      if (action === 'Candidato') {
+        if (document.getElementById('hasInterviewCheck').checked) {
+          const tag = buildInterviewTag();
+          if (!tag) return;
+          targetStatus = 'Colloquio';
+          finalNote = userNote ? (tag + ' ' + userNote) : tag;
+        }
+      } else if (action === 'Colloquio') {
+        const tag = buildInterviewTag();
+        if (!tag) return;
+        targetStatus = 'Colloquio';
+        finalNote = userNote ? (tag + ' ' + userNote) : tag;
+      } else if (action === 'EsitoPositivo') {
+        if (positiveOutcomeChoice === 'next') {
+          const tag = buildInterviewTag();
+          if (!tag) return;
+          targetStatus = 'Colloquio';
+          finalNote = '[ESITO: Positivo → Prossimo step] ' + tag + (userNote ? ' ' + userNote : '');
+        } else {
+          targetStatus = 'Scelto';
+          finalNote = '[ESITO COLLOQUIO: SCELTO / OFFERTA]' + (userNote ? ' ' + userNote : '');
+        }
+      } else if (action === 'EsitoNegativo') {
+        targetStatus = 'Archiviato';
+        finalNote = '[ESITO COLLOQUIO: Negativo]' + (userNote ? ' ' + userNote : '');
+      } else if (action === 'Archiviato') {
+        targetStatus = 'Archiviato';
+        finalNote = userNote || "Archiviato dall'app";
+      }
+
       closeStatusModal();
-      const finalNote = status === 'Archiviato' ? (note || "Archiviato dall'app") : note;
-      changeStatus(id, status, finalNote);
+      changeStatus(id, targetStatus, finalNote);
     }
 
     function openAddModal() { document.getElementById('addModal').classList.add('open'); }
