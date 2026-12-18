@@ -270,6 +270,36 @@
     .outcome-choice small { display: block; font-weight: 400; font-size: 0.72rem; margin-top: 2px; color: var(--muted); }
     .outcome-choice.selected-next { border-color: #a855f7; background: rgba(168, 85, 247, 0.16); color: #f3e8ff; }
     .outcome-choice.selected-won { border-color: #eab308; background: rgba(234, 179, 8, 0.16); color: #fef08a; }
+    .match-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .match-choice {
+      padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); cursor: pointer; text-align: center;
+      font-size: 0.78rem; font-weight: 700; transition: all 0.15s ease;
+    }
+    .match-choice small { display: block; font-weight: 400; font-size: 0.67rem; margin-top: 2px; color: var(--muted); }
+    .match-choice.selected-alto { border-color: #10b981; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .match-choice.selected-medio { border-color: #3b82f6; background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .match-choice.selected-basso { border-color: #f59e0b; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .badge-pmatch-alto { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); }
+    .badge-pmatch-medio { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border-color: rgba(59, 130, 246, 0.45); }
+    .badge-pmatch-basso { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); }
+    .user-note-box {
+      font-size: 0.82rem; color: #f8fafc; background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35); padding: 8px 10px; border-radius: 10px;
+      white-space: pre-line; overflow-wrap: anywhere;
+    }
+    .user-note-box strong { color: #93c5fd; font-size: 0.74rem; display: block; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .user-note-box.st-interessante { background: rgba(245, 158, 11, 0.11); border-color: rgba(245, 158, 11, 0.35); }
+    .user-note-box.st-interessante strong { color: #fcd34d; }
+    .user-note-box.st-candidato { background: rgba(16, 185, 129, 0.11); border-color: rgba(16, 185, 129, 0.35); }
+    .user-note-box.st-candidato strong { color: #6ee7b7; }
+    .user-note-box.st-colloquio { background: rgba(168, 85, 247, 0.12); border-color: rgba(168, 85, 247, 0.38); }
+    .user-note-box.st-colloquio strong { color: #d8b4fe; }
+    .user-note-box.st-archiviato { background: rgba(244, 63, 94, 0.1); border-color: rgba(244, 63, 94, 0.35); }
+    .user-note-box.st-archiviato strong { color: #fda4af; }
+    .note-history-details { font-size: 0.76rem; color: var(--muted); }
+    .note-history-details summary { cursor: pointer; color: #94a3b8; user-select: none; }
+    .note-history-details .hist-item { margin-top: 4px; padding-left: 8px; border-left: 2px solid var(--border); }
     .modal-existing-note {
       font-size: 0.8rem; color: #94a3b8; background: rgba(15, 23, 42, 0.75);
       border: 1px solid #1e293b; border-radius: 8px; padding: 8px 10px; display: none;
@@ -291,7 +321,7 @@
       <header>
         <div class="brand">
           <h1>🎯 Job Radar — Paolo Boroni</h1>
-          <div class="subtitle">Operations &amp; Production Manager • 35 km da Magreta + Remote • RAL ≥ 35k • v2.4</div>
+          <div class="subtitle">Operations &amp; Production Manager • 35 km da Magreta + Remote • RAL ≥ 35k • v2.5</div>
         </div>
         <div class="header-actions">
           <button class="btn btn-primary" onclick="openAddModal()">+ Aggiungi</button>
@@ -367,6 +397,24 @@
           <button type="button" id="choiceWon" class="outcome-choice" onclick="selectPositiveOutcome('won')">
             🏆 Mi hanno scelto!
             <small>Offerta / Assunzione</small>
+          </button>
+        </div>
+      </div>
+
+      <div id="candidatoMatchSection" style="display:none;">
+        <label>Che sensazione hai su questo annuncio?</label>
+        <div class="match-choices">
+          <button type="button" id="pmatchAlto" class="match-choice" onclick="selectPersonalMatch('Alto')">
+            🔥 Mio!
+            <small>Cucito addosso</small>
+          </button>
+          <button type="button" id="pmatchMedio" class="match-choice selected-medio" onclick="selectPersonalMatch('Medio')">
+            👍 Medio
+            <small>Buon match</small>
+          </button>
+          <button type="button" id="pmatchBasso" class="match-choice" onclick="selectPersonalMatch('Basso')">
+            🎯 La butto lì
+            <small>Basso match</small>
           </button>
         </div>
       </div>
@@ -554,9 +602,40 @@
       return String(localita).trim();
     }
 
+    let personalMatchChoice = 'Medio';
+
+    function parsePersonalMatch(note) {
+      if (!note) return null;
+      const regex = /\[MATCH PAOLO:\s*(Alto|Medio|Basso)\]/gi;
+      let m = null, last = null;
+      while ((m = regex.exec(String(note))) !== null) last = m[1];
+      if (!last) return null;
+      const norm = last.charAt(0).toUpperCase() + last.slice(1).toLowerCase();
+      if (norm === 'Alto') return { level: 'Alto', label: '🔥 Cucito addosso', cls: 'badge-pmatch-alto' };
+      if (norm === 'Medio') return { level: 'Medio', label: '👍 Buon match', cls: 'badge-pmatch-medio' };
+      return { level: 'Basso', label: '🎯 La butto lì', cls: 'badge-pmatch-basso' };
+    }
+
+    function splitJobNotes(rawNote) {
+      const s = String(rawNote || '').trim();
+      if (!s) return { desc: '', latest: '', older: [] };
+      const parts = s.split(/\s*\|\s*(?=\[)/);
+      if (parts.length === 1) {
+        if (/^\[/.test(parts[0])) return { desc: '', latest: parts[0].trim(), older: [] };
+        return { desc: parts[0].trim(), latest: '', older: [] };
+      }
+      const desc = /^\[/.test(parts[0]) ? '' : parts[0].trim();
+      const userParts = (/^\[/.test(parts[0]) ? parts : parts.slice(1)).map(x => x.trim()).filter(Boolean);
+      const latest = userParts.length ? userParts[userParts.length - 1] : '';
+      const older = userParts.length > 1 ? userParts.slice(0, -1) : [];
+      return { desc, latest, older };
+    }
+
     function indexJob(j) {
       j._dataIT = formatDateIT(j.data);
       j._interview = parseLatestInterview(j.note);
+      j._pmatch = parsePersonalMatch(j.note);
+      j._notesSplit = splitJobNotes(j.note);
       j._titleNorm = normalizeText(j.titolo);
       j._cityNorm = normalizeText((j.localita || '') + ' ' + (j.distanza || ''));
       j._companyNorm = normalizeText((j.azienda || '') + ' ' + (j.fonte || ''));
@@ -867,6 +946,16 @@
           `;
         }
 
+        const pmatchHtml = j._pmatch ? `<span class="badge ${j._pmatch.cls}">${esc(j._pmatch.label)}</span>` : '';
+        const ns = j._notesSplit || splitJobNotes(j.note);
+        const userNoteHtml = ns.latest
+          ? `<div class="user-note-box st-${st.toLowerCase()}"><strong>💬 Ultima nota (${esc(st)})</strong>${esc(ns.latest)}</div>`
+          : '';
+        const olderNotesHtml = ns.older && ns.older.length
+          ? `<details class="note-history-details"><summary>🕒 Storico note precedenti (${ns.older.length})</summary>${ns.older.map(n => `<div class="hist-item">${esc(n)}</div>`).join('')}</details>`
+          : '';
+        const descNoteHtml = ns.desc ? `<div class="notes">${esc(ns.desc)}</div>` : '';
+
         return `
           <div class="card ${extraCardCls}">
             <div class="card-top">
@@ -874,6 +963,7 @@
                 <span class="badge badge-id">${esc(j.id)}</span>
                 <span class="badge ${matchCls}">Match ${esc(j.match)}</span>
                 <span class="badge ${statoCls}">${esc(st)}</span>
+                ${pmatchHtml}
               </div>
               <span style="font-size:0.75rem; color:#94a3b8;">${esc(dataDisplay)}</span>
             </div>
@@ -886,7 +976,9 @@
               <span class="pill">📍 ${esc(j.localita)}${j.distanza ? ' (' + esc(j.distanza) + ')' : ''}</span>
               <span class="pill ${isNd ? 'pill-ral-nd' : 'pill-ral'}">💶 ${esc(j.ral)}</span>
             </div>
-            ${j.note ? `<div class="notes">${esc(j.note)}</div>` : ''}
+            ${userNoteHtml}
+            ${olderNotesHtml}
+            ${descNoteHtml}
             <div class="card-actions">
               ${renderActionButtons(j)}
             </div>
@@ -984,6 +1076,13 @@
       }
     }
 
+    function selectPersonalMatch(level) {
+      personalMatchChoice = level;
+      document.getElementById('pmatchAlto').className = 'match-choice' + (level === 'Alto' ? ' selected-alto' : '');
+      document.getElementById('pmatchMedio').className = 'match-choice' + (level === 'Medio' ? ' selected-medio' : '');
+      document.getElementById('pmatchBasso').className = 'match-choice' + (level === 'Basso' ? ' selected-basso' : '');
+    }
+
     function openActionModal(jobId, actionType) {
       const job = allJobs.find(x => x.id === jobId);
       modalTargetId = jobId;
@@ -993,6 +1092,7 @@
       const jobLabelEl = document.getElementById('statusJobLabel');
       const existingEl = document.getElementById('statusExistingNote');
       const outcomeSec = document.getElementById('outcomeChoiceSection');
+      const matchSec = document.getElementById('candidatoMatchSection');
       const hasIntWrap = document.getElementById('hasInterviewWrap');
       const hasIntCheck = document.getElementById('hasInterviewCheck');
       const intFields = document.getElementById('interviewFields');
@@ -1013,6 +1113,7 @@
 
       // Reset sections
       outcomeSec.style.display = 'none';
+      matchSec.style.display = 'none';
       hasIntWrap.style.display = 'none';
       hasIntCheck.checked = false;
       intFields.style.display = 'none';
@@ -1033,6 +1134,8 @@
         confirmBtn.textContent = 'Salva come Interessante';
       } else if (actionType === 'Candidato') {
         titleEl.textContent = '📨 Registra Candidatura';
+        matchSec.style.display = 'block';
+        selectPersonalMatch((job && job._pmatch) ? job._pmatch.level : 'Medio');
         hasIntWrap.style.display = 'flex';
         noteLabel.textContent = 'Nota candidatura (opzionale)';
         noteEl.placeholder = 'Es. Candidato su LinkedIn / inviato CV via email';
@@ -1096,12 +1199,17 @@
       let targetStatus = action;
       let finalNote = userNote;
 
-      if (action === 'Candidato') {
+      if (action === 'Interessante') {
+        finalNote = userNote ? ('[Interessante] ' + userNote) : '[Interessante]';
+      } else if (action === 'Candidato') {
+        const matchTag = `[MATCH PAOLO: ${personalMatchChoice}]`;
         if (document.getElementById('hasInterviewCheck').checked) {
           const tag = buildInterviewTag();
           if (!tag) return;
           targetStatus = 'Colloquio';
-          finalNote = userNote ? (tag + ' ' + userNote) : tag;
+          finalNote = `${matchTag} ${tag}` + (userNote ? ' ' + userNote : '');
+        } else {
+          finalNote = matchTag + (userNote ? ' ' + userNote : '');
         }
       } else if (action === 'Colloquio') {
         const tag = buildInterviewTag();
@@ -1123,7 +1231,7 @@
         finalNote = '[ESITO COLLOQUIO: Negativo]' + (userNote ? ' ' + userNote : '');
       } else if (action === 'Archiviato') {
         targetStatus = 'Archiviato';
-        finalNote = userNote || "Archiviato dall'app";
+        finalNote = '[Archiviato] ' + (userNote || "Archiviato dall'app");
       }
 
       closeStatusModal();
