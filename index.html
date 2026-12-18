@@ -47,23 +47,35 @@
       touch-action: pan-y;
     }
 
-    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 14px 12px; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 12px 14px; }
+
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 0 6px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(38, 50, 68, 0.9);
+    }
 
     header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 14px 16px;
+      gap: 8px; padding: 10px 14px;
       background: linear-gradient(135deg, #111827 0%, #172554 100%);
-      border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px;
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 6px;
     }
 
     .brand { min-width: 0; max-width: 100%; }
-    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
-    .brand .subtitle { color: #cbd5e1; font-size: 0.8rem; margin-top: 2px; }
-    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .brand .subtitle { color: #cbd5e1; font-size: 0.74rem; margin-top: 2px; line-height: 1.25; }
+    .header-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 10px; border-radius: 9px; font-size: 0.78rem; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
       cursor: pointer; text-decoration: none; transition: all 0.15s ease;
     }
@@ -83,18 +95,9 @@
     .btn-gold:hover { background: rgba(234, 179, 8, 0.25); }
 
     .kpi-grid {
-      position: sticky;
-      top: 0;
-      z-index: 30;
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 6px;
-      padding: 8px 0;
-      margin-bottom: 12px;
-      background: rgba(11, 17, 32, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(38, 50, 68, 0.85);
     }
     .kpi {
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
@@ -203,15 +206,17 @@
     }
 
     @media (max-width: 640px) {
-      .container { padding: 10px 8px; }
-      header { padding: 12px; margin-bottom: 8px; }
-      .brand h1 { font-size: 1.12rem; }
-      .header-actions { width: 100%; }
-      .header-actions .btn { flex: 1 1 auto; padding: 7px 9px; font-size: 0.76rem; }
-      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 6px 0; }
-      .kpi { padding: 6px 7px; border-radius: 9px; }
-      .kpi .label { font-size: 0.66rem; }
-      .kpi .value { font-size: 0.76rem; padding: 1px 5px; }
+      .container { padding: 0 8px 12px; }
+      .sticky-top { padding: 6px 0 5px; margin-bottom: 8px; }
+      header { padding: 8px 10px; gap: 6px; margin-bottom: 5px; }
+      .brand h1 { font-size: 1.02rem; }
+      .brand .subtitle { font-size: 0.68rem; }
+      .header-actions { width: 100%; gap: 4px; }
+      .header-actions .btn { flex: 1 1 auto; padding: 5px 6px; font-size: 0.72rem; }
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+      .kpi { padding: 5px 6px; border-radius: 8px; }
+      .kpi .label { font-size: 0.64rem; }
+      .kpi .value { font-size: 0.74rem; padding: 1px 5px; }
       .toolbar { gap: 6px; }
       .toolbar select { flex: 1 1 calc(50% - 4px); font-size: 0.8rem; padding: 8px; }
       .cards { grid-template-columns: 1fr; gap: 10px; }
@@ -282,18 +287,29 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="brand">
-        <h1>🎯 Job Radar — Paolo Boroni</h1>
-        <div class="subtitle">Operations &amp; Production Manager • Entro 35 km da Magreta + Full-Remote • RAL ≥ 35k • v2.3</div>
+    <div class="sticky-top">
+      <header>
+        <div class="brand">
+          <h1>🎯 Job Radar — Paolo Boroni</h1>
+          <div class="subtitle">Operations &amp; Production Manager • 35 km da Magreta + Remote • RAL ≥ 35k • v2.4</div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="openAddModal()">+ Aggiungi</button>
+          <a class="btn" href="https://docs.google.com/spreadsheets/d/1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos/edit" target="_blank" rel="noopener">📊 Foglio</a>
+          <a class="btn" href="https://antigravity.google.com/remote/?project=6aa2459f-d447-4483-a86d-d4d1886a5c00" target="_blank" rel="noopener">🤖 Agente</a>
+          <button class="btn" onclick="loadData()">↻ Aggiorna</button>
+        </div>
+      </header>
+
+      <div id="kpiBar" class="kpi-grid" style="display:none;">
+        <div class="kpi active" data-filter="Nuovo" onclick="setStatusFilter('Nuovo', this)"><div class="label">🆕 Nuovi</div><div class="value" id="kpi-nuovi">-</div></div>
+        <div class="kpi" data-filter="Interessante" onclick="setStatusFilter('Interessante', this)"><div class="label">⭐ Interessanti</div><div class="value" id="kpi-interessanti">-</div></div>
+        <div class="kpi" data-filter="Candidato" onclick="setStatusFilter('Candidato', this)"><div class="label">📨 Candidati</div><div class="value" id="kpi-candidati">-</div></div>
+        <div class="kpi" data-filter="Colloquio" onclick="setStatusFilter('Colloquio', this)"><div class="label">🤝 Colloqui</div><div class="value" id="kpi-colloqui">-</div></div>
+        <div class="kpi" data-filter="Scelto" onclick="setStatusFilter('Scelto', this)"><div class="label">🏆 Scelto</div><div class="value" id="kpi-scelto">-</div></div>
+        <div class="kpi" data-filter="Archiviato" onclick="setStatusFilter('Archiviato', this)"><div class="label">🗄️ Archiviati</div><div class="value" id="kpi-archiviati">-</div></div>
       </div>
-      <div class="header-actions">
-        <button class="btn btn-primary" onclick="openAddModal()">+ Aggiungi</button>
-        <a class="btn" href="https://docs.google.com/spreadsheets/d/1ZwuZkmUBERv4-Q9b7BifYXc7Ph7xybsYCTAnL3WDzos/edit" target="_blank" rel="noopener">📊 Foglio Google</a>
-        <a class="btn" href="https://antigravity.google.com/remote/?project=6aa2459f-d447-4483-a86d-d4d1886a5c00" target="_blank" rel="noopener">🤖 Agente Cloud</a>
-        <button class="btn" onclick="loadData()">↻ Aggiorna</button>
-      </div>
-    </header>
+    </div>
 
     <div id="authSection" class="auth-box" style="display:none;">
       <h3>🔐 Accesso Job Radar</h3>
@@ -303,14 +319,6 @@
     </div>
 
     <div id="appBody" style="display:none;">
-      <div class="kpi-grid">
-        <div class="kpi active" data-filter="Nuovo" onclick="setStatusFilter('Nuovo', this)"><div class="label">🆕 Nuovi</div><div class="value" id="kpi-nuovi">-</div></div>
-        <div class="kpi" data-filter="Interessante" onclick="setStatusFilter('Interessante', this)"><div class="label">⭐ Interessanti</div><div class="value" id="kpi-interessanti">-</div></div>
-        <div class="kpi" data-filter="Candidato" onclick="setStatusFilter('Candidato', this)"><div class="label">📨 Candidati</div><div class="value" id="kpi-candidati">-</div></div>
-        <div class="kpi" data-filter="Colloquio" onclick="setStatusFilter('Colloquio', this)"><div class="label">🤝 Colloqui</div><div class="value" id="kpi-colloqui">-</div></div>
-        <div class="kpi" data-filter="Scelto" onclick="setStatusFilter('Scelto', this)"><div class="label">🏆 Scelto</div><div class="value" id="kpi-scelto">-</div></div>
-        <div class="kpi" data-filter="Archiviato" onclick="setStatusFilter('Archiviato', this)"><div class="label">🗄️ Archiviati</div><div class="value" id="kpi-archiviati">-</div></div>
-      </div>
 
       <div class="toolbar">
         <div class="search-wrap">
@@ -628,10 +636,12 @@
       const token = getToken();
       if (!token) {
         document.getElementById('authSection').style.display = 'flex';
+        document.getElementById('kpiBar').style.display = 'none';
         document.getElementById('appBody').style.display = 'none';
         return;
       }
       document.getElementById('authSection').style.display = 'none';
+      document.getElementById('kpiBar').style.display = 'grid';
       document.getElementById('appBody').style.display = 'block';
       loadData();
     }
@@ -690,9 +700,8 @@
       document.querySelectorAll('.kpi').forEach(k => k.classList.remove('active'));
       if (el) el.classList.add('active');
       renderCards();
-      const bodyEl = document.getElementById('appBody');
-      if (bodyEl && window.scrollY > bodyEl.offsetTop) {
-        window.scrollTo({ top: Math.max(0, bodyEl.offsetTop - 4), behavior: 'smooth' });
+      if (window.scrollY > 20) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
