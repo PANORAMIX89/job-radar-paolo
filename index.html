@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="theme-color" content="#0b1120">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Job Radar">
@@ -237,7 +240,7 @@
     <header>
       <div class="brand">
         <h1>🎯 Job Radar — Paolo Boroni</h1>
-        <div class="subtitle">Operations &amp; Production Manager • Entro 35 km da Magreta + Full-Remote • RAL ≥ 35k</div>
+        <div class="subtitle">Operations &amp; Production Manager • Entro 35 km da Magreta + Full-Remote • RAL ≥ 35k • v2.2</div>
       </div>
       <div class="header-actions">
         <button class="btn btn-primary" onclick="openAddModal()">+ Aggiungi</button>
@@ -511,11 +514,23 @@
       return j;
     }
 
+    function normalizeStatus(raw) {
+      const s = String(raw || '').trim().toLowerCase();
+      if (!s || s === 'nuovo') return 'Nuovo';
+      if (s === 'interessante') return 'Interessante';
+      if (s === 'candidato') return 'Candidato';
+      if (s === 'colloquio') return 'Colloquio';
+      if (s === 'scelto') return 'Scelto';
+      if (s === 'archiviato') return 'Archiviato';
+      return String(raw).trim();
+    }
+
     function buildSearchIndex() {
       const citiesMap = new Map();
       const suggestionSet = new Set();
 
       allJobs.forEach(j => {
+        j.stato = normalizeStatus(j.stato);
         indexJob(j);
         const city = extractCityLabel(j.localita);
         if (city) {
@@ -577,8 +592,8 @@
     }
 
     async function apiGet(params) {
-      const qs = new URLSearchParams(Object.assign({ api: '1', token: getToken() }, params));
-      const res = await fetch(API_URL + '?' + qs.toString(), { method: 'GET' });
+      const qs = new URLSearchParams(Object.assign({ api: '1', token: getToken(), _t: String(Date.now()) }, params));
+      const res = await fetch(API_URL + '?' + qs.toString(), { method: 'GET', cache: 'no-store' });
       return res.json();
     }
 
@@ -617,12 +632,12 @@
     }
 
     function updateKpis() {
-      document.getElementById('kpi-nuovi').textContent = allJobs.filter(j => (j.stato || 'Nuovo') === 'Nuovo').length;
-      document.getElementById('kpi-interessanti').textContent = allJobs.filter(j => j.stato === 'Interessante').length;
-      document.getElementById('kpi-candidati').textContent = allJobs.filter(j => j.stato === 'Candidato').length;
-      document.getElementById('kpi-colloqui').textContent = allJobs.filter(j => j.stato === 'Colloquio').length;
-      document.getElementById('kpi-scelto').textContent = allJobs.filter(j => j.stato === 'Scelto').length;
-      document.getElementById('kpi-archiviati').textContent = allJobs.filter(j => j.stato === 'Archiviato').length;
+      document.getElementById('kpi-nuovi').textContent = allJobs.filter(j => normalizeStatus(j.stato) === 'Nuovo').length;
+      document.getElementById('kpi-interessanti').textContent = allJobs.filter(j => normalizeStatus(j.stato) === 'Interessante').length;
+      document.getElementById('kpi-candidati').textContent = allJobs.filter(j => normalizeStatus(j.stato) === 'Candidato').length;
+      document.getElementById('kpi-colloqui').textContent = allJobs.filter(j => normalizeStatus(j.stato) === 'Colloquio').length;
+      document.getElementById('kpi-scelto').textContent = allJobs.filter(j => normalizeStatus(j.stato) === 'Scelto').length;
+      document.getElementById('kpi-archiviati').textContent = allJobs.filter(j => normalizeStatus(j.stato) === 'Archiviato').length;
     }
 
     function setStatusFilter(filter, el) {
@@ -823,23 +838,55 @@
     }
 
     async function changeStatus(jobId, newStatus, note) {
-      showToast('Aggiornamento ' + jobId + '...');
+      const canonicalStatus = normalizeStatus(newStatus);
+      const target = allJobs.find(x => x.id === jobId);
+      const prevStatus = target ? target.stato : 'Nuovo';
+      const prevNote = target ? target.note : '';
+
+      // Aggiornamento immediato (ottimistico): sparisce subito dall'elenco corrente!
+      if (target) {
+        target.stato = canonicalStatus;
+        if (note) {
+          target.note = target.note ? (target.note + ' | ' + note) : note;
+        }
+        indexJob(target);
+        updateKpis();
+        renderCards();
+      }
+      showToast('Spostato: ' + jobId + ' → ' + canonicalStatus + ' (salvataggio...)');
+
       try {
-        const res = await apiPost({ action: 'update_status', id: jobId, status: newStatus, note: note });
+        const res = await apiPost({ action: 'update_status', id: jobId, status: canonicalStatus, note: note });
         if (res && res.ok) {
-          const target = allJobs.find(x => x.id === jobId);
           if (target) {
-            target.stato = (res.job && res.job.stato) ? res.job.stato : newStatus;
-            target.note = (res.job && typeof res.job.note === 'string') ? res.job.note : (note || target.note);
+            target.stato = normalizeStatus((res.job && res.job.stato) ? res.job.stato : canonicalStatus);
+            if (res.job && typeof res.job.note === 'string') {
+              target.note = res.job.note;
+            }
             indexJob(target);
+            updateKpis();
+            renderCards();
           }
-          updateKpis();
-          renderCards();
-          showToast('Spostato: ' + jobId + ' → ' + newStatus);
+          showToast('Salvato: ' + jobId + ' → ' + canonicalStatus);
         } else {
-          showToast('Errore: ' + (res ? res.error : 'sconosciuto'));
+          // Ripristina se il server segnala errore
+          if (target) {
+            target.stato = prevStatus;
+            target.note = prevNote;
+            indexJob(target);
+            updateKpis();
+            renderCards();
+          }
+          showToast('Errore salvataggio: ' + (res ? res.error : 'sconosciuto'));
         }
       } catch (err) {
+        if (target) {
+          target.stato = prevStatus;
+          target.note = prevNote;
+          indexJob(target);
+          updateKpis();
+          renderCards();
+        }
         showToast('Errore di rete: ' + err.message);
       }
     }
