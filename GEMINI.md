@@ -62,6 +62,7 @@ Quando Paolo ti scrive o ti parla dal telefono in questo progetto, puoi sia **ge
   4. **Portali verticali & Remote:** Trovolavoro (`trovolavoro.corriere.it`), InfoJobs (`infojobs.it`), Glassdoor (`glassdoor.it`), Monster, Jobgether (`jobgether.com`, per Full-Remote), Welcome to the Jungle.
 - **Qualità dei link & Regola anti-doppioni multi-piattaforma:**
   - Salva solo il **link diretto al singolo annuncio** attivo (non pagine di ricerca generiche o annunci scaduti).
+  - **MAI usare `trabajo.org` (`it.trabajo.org`) come link principale:** i link di Trabajo scadono rapidamente o restituiscono errore/pagina non trovata. Se un annuncio compare su più portali, scegli **SEMPRE** in ordine di priorità: 1) sito diretto azienda/agenzia (Michael Page, LHH, Randstad, Wyser, Unimpiego, La Risorsa Umana, Synergie, Manpower, Risorse SpA, Biemme, Studio Fontanive, ecc.), 2) **LinkedIn Jobs** o **Indeed**, 3) **Jobijoba / Talent.com / Jooble** — scarta `trabajo.org`!
   - **Riga unica multi-piattaforma:** se lo stesso annuncio (stessa azienda/agenzia + stessa località + stesso ruolo o stesso codice riferimento) compare su 2 o più piattaforme (es. LinkedIn + Indeed o LinkedIn + sito agenzia), **NON creare 2 righe**: crea **UNA SOLA RIGA**, scrivi nella colonna `Fonte` tutte le piattaforme (es. `LinkedIn + Indeed` o `LinkedIn + La Risorsa Umana`), metti il link più diretto in `Link` e il secondo link nelle `Note`!
 
 ---
